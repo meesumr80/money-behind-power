@@ -1,0 +1,229 @@
+{
+  "banker": {
+    "voice": "dry banker",
+    "mood": "neutral",
+    "look": {
+      "outfit": "#3A3F55",
+      "trim": "#E9B82E",
+      "hair": "#3A2A20",
+      "beard": "goatee",
+      "hat": "beret",
+      "hatColor": "#8E2F33",
+      "collar": true,
+      "prop": "coins"
+    }
+  },
+  "treasurer": {
+    "voice": "nervous official",
+    "mood": "worried",
+    "look": {
+      "outfit": "#4F7A5A",
+      "trim": "#E9DCC0",
+      "hair": "#8A8378",
+      "beard": "mustache",
+      "hat": "flatcap",
+      "hatColor": "#2E4A38",
+      "collar": true,
+      "prop": "ledger"
+    }
+  },
+  "king": {
+    "voice": "pompous king",
+    "mood": "angry",
+    "look": {
+      "outfit": "#7A2340",
+      "trim": "#E9B82E",
+      "hair": "#B0703A",
+      "beard": "full",
+      "hat": "crown",
+      "robe": true,
+      "collar": true,
+      "prop": "none"
+    }
+  },
+  "pirate": {
+    "voice": "dry banker",
+    "mood": "angry",
+    "look": {
+      "outfit": "#A8432F",
+      "trim": "#2B2B2B",
+      "hair": "#1F1A17",
+      "beard": "full",
+      "longHair": true,
+      "hat": "tricorne",
+      "hatColor": "#2B2B2B",
+      "prop": "sword"
+    }
+  },
+  "soldier": {
+    "voice": "nervous official",
+    "mood": "neutral",
+    "look": {
+      "outfit": "#C29A3B",
+      "trim": "#A8432F",
+      "hair": "#4A2F1F",
+      "beard": "mustache",
+      "hat": "helmet",
+      "prop": "spear"
+    }
+  },
+  "merchant": {
+    "voice": "dry banker",
+    "mood": "neutral",
+    "look": {
+      "outfit": "#2F6B78",
+      "trim": "#E9DCC0",
+      "hair": "#6B3F22",
+      "beard": "full",
+      "hat": "beret",
+      "hatColor": "#23414A",
+      "collar": false,
+      "prop": "ledger"
+    }
+  },
+  "priest": {
+    "voice": "nervous official",
+    "mood": "neutral",
+    "look": {
+      "outfit": "#4A3A30",
+      "trim": "#E9DCC0",
+      "hair": "#B9B2A6",
+      "beard": "none",
+      "hat": "none",
+      "robe": true,
+      "collar": false,
+      "prop": "none"
+    }
+  },
+  "villager": {
+    "mood": "neutral",
+    "look": {
+      "outfit": "#B5472F",
+      "trim": "#E9B82E",
+      "skin": "#B97F56",
+      "hair": "#1F1714",
+      "beard": "none",
+      "hat": "chullo",
+      "hatColor": "#3E6E8E",
+      "prop": "none"
+    }
+  },
+  "viceroy": {
+    "mood": "angry",
+    "look": {
+      "outfit": "#2A2A33",
+      "trim": "#C9A24A",
+      "hair": "#2B2320",
+      "beard": "goatee",
+      "hat": "flatcap",
+      "hatColor": "#1E1E26",
+      "collar": true,
+      "prop": "none"
+    }
+  },
+  "dutchman": {
+    "mood": "happy",
+    "look": {
+      "outfit": "#2B3F63",
+      "trim": "#E8842C",
+      "skin": "#F3CDAE",
+      "hair": "#C98E4A",
+      "beard": "goatee",
+      "longHair": true,
+      "hat": "brim",
+      "hatColor": "#23262E",
+      "collar": true,
+      "prop": "none"
+    }
+  },
+  "scholar": {
+    "mood": "neutral",
+    "look": {
+      "outfit": "#59646F",
+      "trim": "#DAD2C2",
+      "hair": "#6B4B33",
+      "beard": "none",
+      "hat": "none",
+      "prop": "ledger"
+    }
+  },
+  "writer": {
+    "mood": "worried",
+    "look": {
+      "outfit": "#33302E",
+      "trim": "#E9DCC0",
+      "hair": "#3B2C22",
+      "beard": "goatee",
+      "hat": "none",
+      "collar": true,
+      "robe": true,
+      "prop": "ledger"
+    }
+  },
+  "woman": {
+    "mood": "neutral",
+    "look": {
+      "outfit": "#6C4A7E",
+      "trim": "#E9DCC0",
+      "hair": "#2E1D15",
+      "beard": "none",
+      "longHair": true,
+      "hat": "none",
+      "robe": true,
+      "prop": "none"
+    }
+  },
+  "noble": {
+    "mood": "neutral",
+    "look": {
+      "outfit": "#2F6B45",
+      "trim": "#E9B82E",
+      "hair": "#4A2F1F",
+      "beard": "full",
+      "hat": "brim",
+      "hatColor": "#23402F",
+      "collar": true,
+      "prop": "none"
+    }
+  },
+  "english-king": {
+    "mood": "happy",
+    "look": {
+      "outfit": "#2F4F8E",
+      "trim": "#E9B82E",
+      "hair": "#C07A3A",
+      "beard": "full",
+      "hat": "crown",
+      "robe": true,
+      "prop": "none"
+    }
+  },
+  "emperor": {
+    "mood": "neutral",
+    "look": {
+      "outfit": "#E0A92A",
+      "trim": "#C23A2B",
+      "skin": "#EBC49A",
+      "hair": "#1A1512",
+      "beard": "goatee",
+      "hat": "futou",
+      "hatColor": "#1D1B20",
+      "robe": true,
+      "prop": "none"
+    }
+  },
+  "china-merchant": {
+    "mood": "happy",
+    "look": {
+      "outfit": "#2E7A78",
+      "trim": "#E9DCC0",
+      "skin": "#EBC49A",
+      "hair": "#1A1512",
+      "beard": "goatee",
+      "hat": "flatcap",
+      "hatColor": "#1D1B20",
+      "robe": true,
+      "prop": "none"
+    }
+  }
+}

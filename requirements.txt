@@ -1,0 +1,3 @@
+faster-whisper>=1.1,<2
+# av 16+ dropped an option faster-whisper still passes
+av>=13,<16

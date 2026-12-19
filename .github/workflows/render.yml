@@ -1,0 +1,111 @@
+name: Render video
+run-name: "${{ inputs.video }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Composition ID (e.g. 001-spain-potosi)"
+        required: true
+      chunks:
+        description: "Number of parallel video jobs (max 20)"
+        default: "8"
+      seconds:
+        description: "Only render the first N seconds (leave empty for the full video)"
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  VIDEO: ${{ inputs.video }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ranges: ${{ steps.plan.outputs.ranges }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Stop early if anything is missing
+        run: node scripts/check.mjs "$VIDEO" --render
+      - id: plan
+        env: { CHUNKS: "${{ inputs.chunks }}", SECONDS_ONLY: "${{ inputs.seconds }}" }
+        run: |
+          ranges=$(node scripts/chunks.mjs "$VIDEO" "$CHUNKS" "$SECONDS_ONLY")
+          echo "$ranges"
+          echo "ranges=$ranges" >> "$GITHUB_OUTPUT"
+
+  video:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: true
+      matrix:
+        range: ${{ fromJson(needs.plan.outputs.ranges) }}
+    name: video (${{ matrix.range.i }})
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: Render this part, without sound
+        run: |
+          npx remotion render "$VIDEO" out/chunk-${{ matrix.range.i }}.mp4 \
+            --frames=${{ matrix.range.from }}-${{ matrix.range.to }} \
+            --muted --codec=h264 --crf=18 --concurrency=100%
+      - uses: actions/upload-artifact@v7
+        with:
+          name: chunk-${{ matrix.range.i }}
+          path: out/chunk-${{ matrix.range.i }}.mp4
+          retention-days: 1
+
+  # WAV, not AAC: raw AAC adds encoder delay that shifts the sound against the picture.
+  audio:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - run: npx remotion render "$VIDEO" out/audio.wav --codec=wav
+      - uses: actions/upload-artifact@v7
+        with: { name: audio, path: out/audio.wav, retention-days: 1 }
+
+  combine:
+    needs: [plan, video, audio]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { path: parts, merge-multiple: true }
+      - name: Join the parts and add the sound
+        env: { RANGES: "${{ needs.plan.outputs.ranges }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls parts/chunk-*.mp4 | sort -V | sed "s/^/file '/; s/$/'/" > list.txt
+          cat list.txt
+          ffmpeg -hide_banner -f concat -safe 0 -i list.txt -i parts/audio.wav \
+            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest \
+            -movflags +faststart "$VIDEO.mp4"
+          ffprobe -v error -show_entries stream=codec_type,duration -of csv "$VIDEO.mp4"
+          want=$(echo "$RANGES" | jq '.[-1].to + 1')
+          got=$(ffprobe -v error -select_streams v -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$VIDEO.mp4" | tr -dc 0-9)
+          echo "frames: $got of $want"
+          test "$got" = "$want"
+      # A draft release: only people with write access to the repo can see or download it.
+      - name: Attach to a draft release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "render-$VIDEO-${{ github.run_number }}" "$VIDEO.mp4" \
+            -R "${{ github.repository }}" --draft --title "$VIDEO (run ${{ github.run_number }})" \
+            --notes "Download, watch at 1x to the end, upload to YouTube, then delete this draft."

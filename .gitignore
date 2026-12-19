@@ -1,0 +1,11 @@
+node_modules/
+out/
+.venv/
+.env
+.remotion/
+__pycache__/
+*.log
+.claude/settings.local.json
+
+# Copies and working files that a render doesn't need
+public/videos/**/05-audio/chapters/

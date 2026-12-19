@@ -1,0 +1,51 @@
+1
+00:00:02,500 --> 00:00:03,340
+This is a map.
+
+2
+00:00:04,360 --> 00:00:08,220
+It starts on a region, then zooms to one glowing place.
+
+3
+00:00:09,440 --> 00:00:11,860
+A map can also fill whole countries with gold.
+
+4
+00:00:13,020 --> 00:00:17,380
+Money flows draw themselves from place to place, carrying gold along the route.
+
+5
+00:00:18,700 --> 00:00:21,240
+Routes across the Pacific take the short way round.
+
+6
+00:00:22,480 --> 00:00:26,140
+Line charts draw from left to right, with crashes marked in red.
+
+7
+00:00:27,440 --> 00:00:29,740
+Bar charts grow one bar at a time.
+
+8
+00:00:30,630 --> 00:00:33,444
+The narration pauses while we talk?
+
+9
+00:00:33,694 --> 00:00:35,143
+It does.
+
+10
+00:00:35,393 --> 00:00:37,598
+And then it picks up again?
+
+11
+00:00:37,848 --> 00:00:40,027
+Unlike our repayments.
+
+12
+00:00:41,317 --> 00:00:45,317
+Quote cards are for real documents, with one phrase highlighted.
+
+13
+00:00:46,237 --> 00:00:49,717
+Missing images show a placeholder, so a draft always plays.

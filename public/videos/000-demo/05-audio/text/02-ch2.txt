@@ -1,0 +1,3 @@
+Quote cards are for real documents, with one phrase highlighted.
+
+Missing images show a placeholder, so a draft always plays.

@@ -1,0 +1,6 @@
+[
+  { "key": "a", "text": "TOO\nRICH", "focal": "mountain", "accent": "crack" },
+  { "key": "b", "text": "BROKE", "focal": "image" },
+  { "key": "c", "text": "4X\nBANKRUPT", "focal": "image", "accent": "arrow-down" },
+  { "key": "d", "text": "THE\nMINE", "focal": "map", "textSide": "right", "map": { "route": ["potosi", "seville"], "zoomTo": "potosi" } }
+]
