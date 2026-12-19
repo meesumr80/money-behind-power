@@ -32,10 +32,14 @@ jobs:
       - run: npm ci
       - name: Stop early if anything is missing
         run: node scripts/check.mjs "$VIDEO" --render
+      # Here, so its download messages stay out of the frame list below.
+      - run: npx remotion browser ensure
       - id: plan
         env: { CHUNKS: "${{ inputs.chunks }}", SECONDS_ONLY: "${{ inputs.seconds }}" }
         run: |
-          ranges=$(node scripts/chunks.mjs "$VIDEO" "$CHUNKS" "$SECONDS_ONLY")
+          set -o pipefail
+          ranges=$(node scripts/chunks.mjs "$VIDEO" "$CHUNKS" "$SECONDS_ONLY" | tail -n 1)
+          echo "$ranges" | jq -e length
           echo "$ranges"
           echo "ranges=$ranges" >> "$GITHUB_OUTPUT"
 
