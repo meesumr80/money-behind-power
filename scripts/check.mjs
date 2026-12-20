@@ -38,17 +38,16 @@ if (!flags.render) {
   head("4 Script");
   ok(!errors.length, "markup is valid", errors);
   const total = countWords([...scenes.map((s) => s.narration), ...scenes.flatMap((s) => s.lines.map((l) => l.text))].join(" "));
-  ok(total >= 3000 && total <= 3800, `3,000-3,800 words (have ${total.toLocaleString("en-US")})`);
+  ok(total >= 2700 && total <= 3800, `2,700-3,800 words (have ${total.toLocaleString("en-US")})`);
   const long = scenes.flatMap((s) => s.narration.split(/(?<=[.!?])\s+/).filter((x) => countWords(x) > 25).map((x) => `${s.id}: ${x.slice(0, 80)}…`));
   ok(!long.length, "sentences under 25 words", long);
   ok(!/\(verify/i.test(script), "no (verify) notes left");
   const body = chapters.filter((c) => /^CH/i.test(c.key));
   const without = (types) => body.filter((c) => !scenes.some((s) => s.chapter === c.key && types.includes(s.type))).map((c) => c.key);
   ok(body.length >= 5 && body.length <= 7, `5-7 chapters (have ${body.length})`);
-  const maps = scenes.filter((s) => ["map", "moneyflow"].includes(s.type));
-  ok(maps.length <= scenes.length * 0.15, `maps are at most 15% of scenes (${maps.length} of ${scenes.length})`, "Use ACT, VID or IMG unless the place or route is the point");
+  const maps = scenes.filter((s) => ["map", "moneyflow", "borders"].includes(s.type));
+  ok(maps.length <= scenes.length * 0.25, `maps are at most 25% of scenes (${maps.length} of ${scenes.length})`, "Use ACT or IMG unless a border, place or route changes");
   ok(!without(["act"]).length, "people acting in every chapter", without(["act"]));
-  ok(!without(["skit"]).length, "a skit in every chapter", without(["skit"]));
 }
 
 head("Edit");

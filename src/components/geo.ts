@@ -1,6 +1,6 @@
 import { geoArea, geoAzimuthalEqualArea, geoCentroid, geoDistance, geoMercator, geoPath, geoRotation } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry, MultiPolygon, Polygon, Position } from "geojson";
-import { feature, mesh } from "topojson-client";
+import { feature, merge, mesh } from "topojson-client";
 import world from "world-atlas/countries-50m.json";
 import placesJson from "../../public/shared/maps/places.json";
 
@@ -28,6 +28,15 @@ export const countryPath = (name: string) => {
   if (!d) throw new Error(`Unknown country "${name}". Use the Natural Earth name, e.g. "Spain", "Netherlands".`);
   return d;
 };
+/** Several countries as one shape, without the borders between them. */
+export const mergedPath = (names: string[]) => {
+  const wanted = names.map((n) => n.toLowerCase());
+  const found = topo.objects.countries.geometries.filter((g: any) => wanted.includes(g.properties.name.toLowerCase()));
+  if (found.length < wanted.length) throw new Error(`Unknown country in: ${names.join(", ")}`);
+  return path(merge(topo, found)) ?? "";
+};
+/** Any shape (such as an old border) in the same map units. */
+export const shapePath = (g: unknown) => path(g as never) ?? "";
 export const landPath = path(feature(topo, topo.objects.land) as never) ?? "";
 export const borderPath = path(mesh(topo, topo.objects.countries, (a, b) => a !== b)) ?? "";
 

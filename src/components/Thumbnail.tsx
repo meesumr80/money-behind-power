@@ -1,152 +1,140 @@
 import { AbsoluteFill, Img, staticFile } from "remotion";
-import { colors, fonts } from "../brand";
+import { fonts } from "../brand";
 import type { ThumbSpec } from "../types";
-import { fit, getPlace, project, regionCamera, unwrap } from "./geo";
+import { borders } from "../content";
+import { landPath, mergedPath, project, shapePath, W as WORLD } from "./geo";
 import { WorldMap } from "./WorldMap";
-
-const Vignette: React.FC<{ strength: number }> = ({ strength }) => (
-  <AbsoluteFill
-    style={{ background: `radial-gradient(ellipse at center, transparent 45%, ${colors.navy} 115%)`, opacity: strength }}
-  />
-);
 
 const W = 1280;
 const H = 720;
+const YELLOW = "#FFB71B";
+type P = [number, number];
 
-const Mountain: React.FC<{ cx: number }> = ({ cx }) => (
-  <g transform={`translate(${cx} 0)`}>
-    <ellipse cx={0} cy={400} rx={560} ry={420} fill="url(#tglow)" />
-    <path
-      d="M-470 720L-300 500L-215 430L-95 235L-30 165L25 150L75 190L150 320L265 440L330 520L470 720Z"
-      fill="url(#tgold)"
-    />
-    <path
-      d="M25 150L75 190L150 320L265 440L330 520L470 720L120 720L150 560L70 430L90 300Z"
-      fill={colors.goldDark}
-      opacity=".6"
-    />
-    <path d="M-95 235L-60 330L-120 440L-60 560L-110 720L-260 720L-190 560L-215 430Z" fill="#FFF0B0" opacity=".28" />
+/** A curved arrow that starts thin and ends in a big head. `bend` pushes the middle sideways, in pixels. */
+const arrowPath = (a: P, b: P, bend: number, width: number) => {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const c: P = [(a[0] + b[0]) / 2 + ((b[1] - a[1]) / len) * bend, (a[1] + b[1]) / 2 - ((b[0] - a[0]) / len) * bend];
+  const at = (t: number): P => [0, 1].map((i) => (1 - t) ** 2 * a[i] + 2 * t * (1 - t) * c[i] + t * t * b[i]) as P;
+  const normal = (t: number): P => {
+    const d = [0, 1].map((i) => 2 * (1 - t) * (c[i] - a[i]) + 2 * t * (b[i] - c[i]));
+    const l = Math.hypot(d[0], d[1]);
+    return [-d[1] / l, d[0] / l];
+  };
+  const head = 1 - (width * 2.5) / len;
+  const side = (t: number, w: number): P => [at(t)[0] + normal(t)[0] * w, at(t)[1] + normal(t)[1] * w];
+  const steps = Array.from({ length: 21 }, (_, i) => (i / 20) * head);
+  const half = (t: number) => (width / 2) * (0.35 + 0.65 * (t / head));
+  return `M${[...steps.map((t) => side(t, half(t))), side(head, width * 1.35), b, side(head, -width * 1.35), ...steps.reverse().map((t) => side(t, -half(t)))].map((p) => p.join(" ")).join("L")}Z`;
+};
+
+const Flag: React.FC<{ kind: "burgundy"; at: P }> = ({ at }) => (
+  <g transform={`translate(${at[0] - 36} ${at[1] - 24})`} style={{ filter: "drop-shadow(0 3px 4px rgba(0,0,0,.6))" }}>
+    {/* Cross of Burgundy: the flag Spain flew in this period. */}
+    <rect width={72} height={48} fill="#FFFFFF" />
+    <path d="M6 5L66 43M66 5L6 43" stroke="#C8102E" strokeWidth={8} />
+    <path d="M14 3v12M25 10v12M47 10v12M58 3v12M14 33v12M25 26v12M47 26v12M58 33v12" stroke="#C8102E" strokeWidth={4} />
   </g>
 );
 
-const MapFocal: React.FC<{ spec: ThumbSpec }> = ({ spec }) => {
-  const map = spec.map ?? {};
-  const pts = unwrap(map.route ?? []);
-  const place = map.zoomTo ? getPlace(map.zoomTo) : null;
-  const camera = pts.length > 1 ? fit(pts, W, H, 0.6) : regionCamera(map.region ?? "world", W, H);
-  return (
-    <WorldMap
-      camera={camera}
-      tilt={0}
-      countries={map.countries}
-      markers={[
-        ...(place ? [{ key: "focal", label: "", at: project(place.lon, place.lat), focal: true, from: -60 }] : []),
-        ...pts.slice(1).map((at, i) => ({ key: String(i), label: "", at, from: -60 })),
-      ]}
-      overlay={(toScreen) =>
-        pts.slice(0, -1).map((p, i) => {
-          const a = toScreen(p);
-          const b = toScreen(pts[i + 1]);
-          const c = [(a[0] + b[0]) / 2 - 60, (a[1] + b[1]) / 2 - 120];
-          return (
-            <path key={i} d={`M${a}Q${c} ${b}`} fill="none" stroke={colors.gold} strokeWidth={16} strokeLinecap="round" />
-          );
-        })
-      }
-    />
-  );
-};
-
+/** Dark sea, grey land, bright territories, big arrows, a ruler and a question. Described in 02-thumbnails/thumbs.json. */
 export const Thumbnail: React.FC<{ video: string; spec: ThumbSpec }> = ({ video, spec }) => {
-  const side = spec.textSide ?? "left";
-  const cx = side === "left" ? 860 : 420;
-  const file = (p: string) => staticFile(`videos/${video}/${p}`);
+  const [x, y] = project(spec.center[0], spec.center[1]);
+  const k = spec.zoom;
+  const place = `translate(${W / 2} ${H / 2}) scale(${k}) translate(${-x} ${-y})`;
+  const px = ([lon, lat]: P): P => {
+    const p = project(lon, lat);
+    return [W / 2 + (p[0] - x) * k, H / 2 + (p[1] - y) * k];
+  };
+  const lands = spec.lands.map((l) => ({ ...l, d: l.story ? (l.ids ?? []).map((i) => shapePath(borders[l.story!].lands[i])).join("") : mergedPath(l.countries ?? []) }));
   return (
-    <AbsoluteFill
-      style={{
-        background: `radial-gradient(ellipse at ${(cx / W) * 100}% 50%, #3A4C66, ${colors.slate} 50%, ${colors.navy})`,
-      }}
-    >
-      {spec.background ? (
-        <Img
-          src={file(spec.background)}
-          style={{
-            position: "absolute",
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            filter: "saturate(.25) brightness(.6)",
-          }}
-        />
-      ) : null}
-      {spec.focal === "map" ? <MapFocal spec={spec} /> : null}
-      <Vignette strength={0.6} />
+    <AbsoluteFill style={{ backgroundColor: "#0C1E3C", overflow: "hidden" }}>
+      <AbsoluteFill style={{ filter: "grayscale(1) brightness(1.55) contrast(.95)" }}>
+        <WorldMap camera={{ x, y, k }} tilt={0} />
+      </AbsoluteFill>
       <svg width={W} height={H} style={{ position: "absolute" }}>
         <defs>
-          <linearGradient id="tgold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#FFF0B0" />
-            <stop offset=".45" stopColor={colors.gold} />
-            <stop offset="1" stopColor={colors.goldDark} />
-          </linearGradient>
-          <radialGradient id="tglow">
-            <stop offset="0" stopColor={colors.gold} stopOpacity=".6" />
-            <stop offset="1" stopColor={colors.gold} stopOpacity="0" />
-          </radialGradient>
+          <mask id="sea">
+            <rect width={W} height={H} fill="#FFFFFF" />
+            {[-1, 0, 1].map((i) => (
+              <path key={i} d={landPath} transform={`${place} translate(${i * WORLD} 0)`} fill="#000000" />
+            ))}
+          </mask>
+          <filter id="water" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".007 .012" numOctaves={5} seed={4} />
+            <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .65  0 0 0 0 1  2.6 0 0 0 -1.05" />
+          </filter>
         </defs>
-        {spec.focal === "mountain" ? <Mountain cx={cx} /> : null}
-        {spec.focal === "image" ? <ellipse cx={cx} cy={380} rx={480} ry={400} fill="url(#tglow)" /> : null}
+        <g mask="url(#sea)">
+          <rect width={W} height={H} fill="#10284F" />
+          <rect width={W} height={H} filter="url(#water)" opacity={0.16} />
+        </g>
+        <path d={landPath} transform={place} fill="#5E6670" fillOpacity={0.45} stroke="#22304A" strokeWidth={2} vectorEffect="non-scaling-stroke" />
       </svg>
-      {spec.focal === "image" && spec.image ? (
+      {/* Flat color first, then again through the relief, so it stays bright but the mountains show. */}
+      <svg width={W} height={H} style={{ position: "absolute" }}>
+        <g transform={place}>{lands.map((l, i) => <path key={i} d={l.d} fill={l.color} fillOpacity={0.55} />)}</g>
+      </svg>
+      <svg width={W} height={H} style={{ position: "absolute", mixBlendMode: "hard-light" }}>
+        <g transform={place}>{lands.map((l, i) => <path key={i} d={l.d} fill={l.color} fillOpacity={0.9} />)}</g>
+      </svg>
+      <svg width={W} height={H} style={{ position: "absolute", filter: "drop-shadow(0 0 6px rgba(255,255,255,.75)) drop-shadow(0 5px 6px rgba(0,0,0,.5))" }}>
+        <g transform={place} fill="none" stroke="#FFFFFF" strokeWidth={3.5} strokeLinejoin="round">
+          {lands.map((l, i) => <path key={i} d={l.d} vectorEffect="non-scaling-stroke" />)}
+        </g>
+      </svg>
+      <svg width={W} height={H} style={{ position: "absolute" }}>
+        {(spec.labels ?? []).map((l) => {
+          const [lx, ly] = px(l.at);
+          return (
+            <text key={l.text} x={lx} y={ly} transform={`rotate(${l.rotate ?? 0} ${lx} ${ly})`} textAnchor="middle" dominantBaseline="middle" fontFamily={fonts.thumb} fontWeight={900} fontSize={l.size} fill={l.color ?? "#141414"} stroke={l.color === "#FFFFFF" ? "#101A2C" : "none"} strokeWidth={7} paintOrder="stroke" strokeLinejoin="round">
+              {l.text}
+            </text>
+          );
+        })}
+        {(spec.flags ?? []).map((f, i) => <Flag key={i} kind={f.kind} at={px(f.at)} />)}
+        <g fill="#FFFFFF" style={{ filter: "drop-shadow(0 6px 6px rgba(0,0,0,.65))" }}>
+          {(spec.arrows ?? []).map((a, i) => <path key={i} d={arrowPath(px(a.from), px(a.to), a.bend ?? 40, a.width ?? 20)} />)}
+        </g>
+      </svg>
+      {spec.people.map((p, i) => (
         <Img
-          src={file(spec.image)}
+          key={i}
+          src={staticFile(`videos/${video}/${p.src}`)}
           style={{
             position: "absolute",
-            left: cx - 400,
-            top: 40,
-            width: 800,
-            height: 680,
-            objectFit: "contain",
-            objectPosition: "bottom",
+            left: p.x,
+            top: p.y,
+            height: p.h,
+            maxWidth: "none",
+            scale: p.flip ? "-1 1" : undefined,
+            filter: `${p.filter ?? "brightness(1.15) contrast(1.08) saturate(1.25)"} drop-shadow(0 0 3px rgba(255,236,200,.8)) drop-shadow(0 0 26px rgba(0,0,0,.85))`,
           }}
         />
-      ) : null}
-      <svg width={W} height={H} style={{ position: "absolute" }}>
-        {spec.accent === "crack" ? (
-          <path
-            transform={`translate(${cx} 0)`}
-            d="M18 150L48 250L0 330L52 420L-20 520L40 610L-10 720L40 720L86 606L34 522L98 416L44 334L88 246Z"
-            fill={colors.crimson}
-          />
-        ) : null}
-        {spec.accent === "arrow-down" ? (
-          <path
-            transform={`translate(${cx} 110)`}
-            d="M-45 0H45V300H120L0 480L-120 300H-45Z"
-            fill={colors.crimson}
-            stroke={colors.navy}
-            strokeWidth={8}
-          />
-        ) : null}
-      </svg>
+      ))}
+      <AbsoluteFill style={{ background: "linear-gradient(transparent 58%, rgba(4,10,24,.88) 96%)" }} />
       <div
         style={{
           position: "absolute",
-          top: 0,
-          bottom: 0,
-          [side]: 56,
-          width: 640,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: side === "left" ? "flex-start" : "flex-end",
-          textAlign: side,
+          left: 34,
+          bottom: 22,
           fontFamily: fonts.thumb,
-          fontSize: spec.text.length > 9 ? 168 : 220,
+          fontWeight: 900,
           lineHeight: 1.04,
-          color: colors.text,
-          textShadow: "0 8px 24px rgba(0,0,0,.95), 0 0 60px rgba(0,0,0,.8)",
+          letterSpacing: "-.02em",
+          color: "#FFFFFF",
+          whiteSpace: "nowrap",
+          WebkitTextStroke: "12px #0A1222",
+          paintOrder: "stroke fill",
+          strokeLinejoin: "round",
+          filter: "drop-shadow(0 6px 5px rgba(0,0,0,.7))",
         }}
       >
-        {spec.text}
+        {spec.title.map((line) => (
+          <div key={line.text} style={{ fontSize: line.size }}>
+            {/* *stars* make words yellow */}
+            {line.text.split("*").map((part, i) => <span key={i} style={{ color: i % 2 ? YELLOW : undefined }}>{part}</span>)}
+          </div>
+        ))}
       </div>
     </AbsoluteFill>
   );

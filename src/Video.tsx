@@ -2,6 +2,7 @@ import { Audio } from "@remotion/media";
 import { AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ink, timing } from "./brand";
 import { ActScene } from "./components/ActScene";
+import { BorderScene } from "./components/BorderScene";
 import { Captions } from "./components/Captions";
 import { ChartScene } from "./components/ChartScene";
 import { CountryScene } from "./components/CountryScene";
@@ -10,6 +11,7 @@ import { MapScene } from "./components/MapScene";
 import { MoneyFlow } from "./components/MoneyFlow";
 import { QuoteCard } from "./components/QuoteCard";
 import { Skit } from "./components/Skit";
+import { Timeline } from "./components/Timeline";
 import { TitleCard } from "./components/TitleCard";
 import { VideoClip } from "./components/VideoClip";
 import { captions, manifests } from "./content";
@@ -25,6 +27,10 @@ const SceneView: React.FC<{ scene: Scene; base: string }> = ({ scene, base }) =>
       return <MapScene {...scene.props} />;
     case "moneyflow":
       return <MoneyFlow {...scene.props} />;
+    case "borders":
+      return <BorderScene {...scene.props} />;
+    case "timeline":
+      return <Timeline {...scene.props} />;
     case "chart":
       return <ChartScene {...scene.props} />;
     case "act":

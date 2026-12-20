@@ -1,12 +1,12 @@
 # Thumbnail concepts
 
-| Key | Title | Concept | Text |
-|---|---|---|---|
-| a | 1 Silver Mountain… | Cerro Rico glowing gold, dark sky, red crack running down it | TOO RICH |
-| b | 2 How Spain Went Bankrupt… | Philip II portrait, desaturated, gold coins spilling out of an empty chest | BROKE |
-| c | 3 Why Did the Richest… | Spanish galleon in gold silhouette, red downward arrow | 4× BANKRUPT (needs the four defaults confirmed) |
-| d | 4 Potosí… | Map, Potosí glowing, gold flow to Spain | THE MINE |
+Style: dark sea, grey land, bright territories with a white outline, thick white arrows, a real portrait, a question with yellow key words. Edit `thumbs.json`, then run `npm run thumbs -- 001`.
 
-Still needed in this folder:
-- `bg-philip.jpg` (public-domain portrait) and `chest.png` (cut-out), then set them on "b" in `thumbs.json`
-- `galleon.png` (gold silhouette cut-out), then set it on "c"
+| Key | Concept | Text |
+|---|---|---|
+| a | Arrows from Spanish America to Spain, young Philip II in gold armour | HOW DID SILVER BANKRUPT SPAIN? |
+| b | Spain between young Philip (armour) and older Philip (black) | WHY WAS SPAIN ALWAYS BROKE? |
+| c | Arrows from Spain to Antwerp and Genoa, older Philip | WHERE DID ALL THE SILVER GO? |
+| d | Arrow out of Potosí, older Philip | THE MINE THAT BROKE AN EMPIRE |
+
+Portraits (public domain): Titian (armour), Sofonisba Anguissola (older). Territories are today's countries, not the borders of the 1500s.

@@ -6,6 +6,8 @@ const TYPES = {
   VID: "video",
   CHART: "chart",
   MONEYFLOW: "moneyflow",
+  BORDERS: "borders",
+  TIMELINE: "timeline",
   SKIT: "skit",
   TITLE: "title",
   QUOTE: "quote",
@@ -29,6 +31,13 @@ const parseBody = (body) => {
 };
 
 /** File in 06-assets, prefixed with the scene id unless it already is. */
+// arrows="berlin>vienna:army(prussia)*0.6": the way, who travels, their color, how far they get
+const marches = (v) =>
+  list(v).map((a) => {
+    const m = a.match(/^([^:]+)(?::(army|ship|train|wagon)(?:\(([^)]+)\))?(?:\*([\d.]+))?)?$/);
+    if (!m || !m[1].includes(">")) throw new Error(`arrows look like "berlin>vienna:army(prussia)", not "${a}"`);
+    return { via: m[1].split(">").map((s) => s.trim()), kind: m[2], color: m[3], stop: m[4] && Number(m[4]) };
+  });
 const asset = (id, name) => `06-assets/${/^S\d+/i.test(name) ? name : `${id}-${name}`}`;
 
 /** `miner:dig@worried*3` or `banker:give(scroll)` -> one entry per person. */
@@ -48,6 +57,8 @@ const toProps = (id, type, value, o) => {
         highlight: o.highlight,
         countries: o.countries && list(o.countries),
         labels: o.labels && list(o.labels),
+        arrows: o.arrows && marches(o.arrows),
+        clash: o.clash && list(o.clash),
         note: o.note,
         tilt: o.tilt && Number(o.tilt),
         compare: o.compare && { country: o.compare, count: Number(o.count ?? 1), over: o.over },
@@ -59,6 +70,27 @@ const toProps = (id, type, value, o) => {
         countries: o.countries && list(o.countries),
         note: o.note,
         tilt: o.tilt && Number(o.tilt),
+      };
+    case "borders": {
+      const [story, ...years] = value.replace(/->/g, " ").split(/\s+/).filter(Boolean);
+      if (!years.length) throw new Error("BORDERS needs a story and a year, like: germany 1815 -> 1871");
+      return {
+        story,
+        years,
+        only: o.only && list(o.only),
+        labels: o.labels && list(o.labels),
+        arrows: o.arrows && marches(o.arrows),
+        clash: o.clash && list(o.clash),
+        zoom: o.zoom && list(o.zoom),
+        note: o.note,
+      };
+    }
+    case "timeline":
+      return {
+        events: value.split("|").map((e) => {
+          const [date, ...text] = e.trim().split(" ");
+          return { date, text: text.join(" ") };
+        }),
       };
     case "country":
       return { countries: list(value), say: o.say?.split("|").map((x) => x.trim()), fills: o.fills && list(o.fills), gold: o.gold };

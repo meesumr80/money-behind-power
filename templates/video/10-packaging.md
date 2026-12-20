@@ -11,11 +11,11 @@
 <!-- auto:chapters -->
 <!-- /auto -->
 
-📚 Sources
+📚 Historical sources
 <!-- auto:sources -->
 <!-- /auto -->
 
-🖼️ Image credits
+🗺️ Map and image credits
 <!-- auto:credits -->
 <!-- /auto -->
 
@@ -25,7 +25,7 @@
 🎬 Watch next
 [Next video] — [link]
 
-#EconomicHistory #History
+#History #Geopolitics
 
 ## Tags
 [5-15, most specific first]

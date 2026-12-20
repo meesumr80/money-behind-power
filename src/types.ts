@@ -15,6 +15,8 @@ export type MapProps = {
   /** Place ids; the route is drawn in order. */
   route?: string[];
   labels?: string[];
+  arrows?: March[];
+  clash?: string[];
   /** Hand-lettered words over the scene, and when they appear (seconds). */
   note?: string;
   noteAt?: number;
@@ -23,6 +25,33 @@ export type MapProps = {
   /** Lays true-size copies of one country over another: compare "Germany" x5 on "Bolivia". */
   compare?: { country: string; count: number; over: string };
 };
+/** A way across a map, with whoever travels it. */
+export type March = {
+  /** Place ids; nameless places are just bends in the route. */
+  via: string[];
+  kind?: "army" | "ship" | "train" | "wagon";
+  /** A border group's name, or any CSS color. */
+  color?: string;
+  /** How far they get: 0.5 = halfway, with the rest dotted. */
+  stop?: number;
+};
+/** Lands changing hands. Each year must exist in public/shared/maps/borders/<story>.json. */
+export type BorderProps = {
+  story: string;
+  years: string[];
+  /** Color only these groups. */
+  only?: string[];
+  /** Groups to name on the map. */
+  labels?: string[];
+  arrows?: March[];
+  /** Places where a battle breaks out. */
+  clash?: string[];
+  /** Place ids to close in on. */
+  zoom?: string[];
+  note?: string;
+  noteAt?: number;
+};
+export type TimelineProps = { events: { date: string; text: string }[] };
 export type ChartProps = {
   data: string;
   chartType?: "line" | "bar";
@@ -43,7 +72,7 @@ export type SkitLine = {
   start: number;
   end: number;
 };
-export type SetName = "harbor" | "palace" | "bank" | "mountains" | "highland" | "stage" | "paper" | "sea" | "storm" | "raid" | "deck" | "mine" | "market" | "fire" | "camp" | "study" | "china" | "snow";
+export type SetName = "harbor" | "palace" | "bank" | "mountains" | "highland" | "stage" | "paper" | "sea" | "storm" | "raid" | "deck" | "mine" | "market" | "fire" | "camp" | "study" | "china" | "snow" | "hall" | "parliament" | "railway" | "street" | "rain" | "countryside";
 export type SkitProps = { lines: SkitLine[]; set?: SetName };
 /** People doing something while the narrator talks. They have no sound of their own. */
 export type ActProps = {
@@ -67,6 +96,8 @@ export type Scene = SceneBase &
     | { type: "video"; props: VideoClipProps }
     | { type: "map"; props: MapProps }
     | { type: "moneyflow"; props: MapProps }
+    | { type: "borders"; props: BorderProps }
+    | { type: "timeline"; props: TimelineProps }
     | { type: "chart"; props: ChartProps }
     | { type: "skit"; props: SkitProps }
     | { type: "act"; props: ActProps }
@@ -97,14 +128,19 @@ export type CaptionPage = {
   words: { t: string; s: number; e: number }[];
 };
 
+/** One 1280x720 thumbnail. Places are [longitude, latitude]; people are placed in pixels. */
 export type ThumbSpec = {
   key: string;
-  text: string;
-  focal: "mountain" | "map" | "image";
-  /** Focal cut-out PNG (focal: "image") and background, relative to the video folder. */
-  image?: string;
-  background?: string;
-  accent?: "crack" | "arrow-down" | "none";
-  textSide?: "left" | "right";
-  map?: MapProps;
+  /** The middle of the map, and how close: 0.6 = an ocean, 3 = one country. */
+  center: [number, number];
+  zoom: number;
+  /** Each entry is drawn as one territory, without the borders between its countries. */
+  lands: { countries?: string[]; /** Or old lands: a file in shared/maps/borders, and ids in it. */ story?: string; ids?: string[]; color: string }[];
+  arrows?: { from: [number, number]; to: [number, number]; bend?: number; width?: number }[];
+  labels?: { text: string; at: [number, number]; size: number; color?: string; rotate?: number }[];
+  flags?: { kind: "burgundy"; at: [number, number] }[];
+  /** Cut-out PNGs relative to the video folder; the last one is in front. */
+  people: { src: string; x: number; y: number; h: number; flip?: boolean; filter?: string }[];
+  /** Lines at the bottom left; *stars* make words yellow. */
+  title: { text: string; size: number }[];
 };

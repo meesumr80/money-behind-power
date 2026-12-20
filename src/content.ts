@@ -19,4 +19,16 @@ const collect = <T>(file: string) => {
 
 export const manifests = collect<Manifest>("manifest.json");
 export const captions = collect<CaptionPage[]>("05-audio/captions.json");
+/** Dated lands for BORDERS scenes, one file per story. */
+export type BorderData = {
+  view: [number, number, number, number];
+  separate: string[];
+  underlay: string[];
+  groups: Record<string, { name: string; color: string; at: [number, number] }>;
+  states: Record<string, Record<string, string[]>>;
+  land: unknown;
+  lands: Record<string, unknown>;
+};
+const maps = require.context("../public/shared/maps/borders", false, /\.json$/);
+export const borders = Object.fromEntries(maps.keys().map((k) => [k.slice(2, -5), maps(k) as BorderData]));
 export const thumbs = collect<ThumbSpec[]>("02-thumbnails/thumbs.json");

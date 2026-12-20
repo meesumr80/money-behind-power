@@ -1,6 +1,6 @@
 # Documentary Script Structure Template
-**Channel niche:** Economic History & Geopolitics: the money behind world power
-**Format:** Faceless narration (AI voice) + Remotion visuals (maps, archival images, charts, animated money flows)
+**Channel niche:** Animated World History & Geopolitics: how countries, empires and borders were made
+**Format:** Faceless narration (AI voice) + Remotion visuals (acting characters, dated border maps, archival images)
 **Based on:** an analysis of three high-performing history scripts (Russia, French Revolution, Korea)
 
 ---
@@ -9,7 +9,7 @@
 
 | Video type | Words | Runtime (~150 wpm) | Chapters |
 |---|---|---|---|
-| Standard (recommended for a new channel) | 3,000–3,800 | 20–25 min | 5–7 |
+| Standard (recommended for a new channel) | 2,700–3,750 | 18–25 min | 5–7 |
 | Short story (single event) | 1,800–2,500 | 12–16 min | 3–5 |
 | Epic (only after the channel is established) | 5,500–6,500 | 40–45 min | 10–14 |
 
@@ -26,7 +26,7 @@ Rule: **cover one story, not a whole country's history.** "How Spain went bankru
 4. "LET'S GO BACK" ...... one-line transition                    10–20 words
 5. CHAPTERS ............. 5–7 chapters, chronological           400–550 words each
    (mid-roll subscribe joke at ~45–55%)
-6. THE REVEAL ........... the economic mechanism behind it all  250–350 words
+6. THE REVEAL ........... why the map ended up that way          250–350 words
 7. FULL CIRCLE ENDING ... callback, recap, balance, CTA, tease  200–300 words
 ```
 
@@ -100,8 +100,7 @@ One line, always the same energy:
 ┌─ ENTRY: a date, a place, or a character introduction
 ├─ CONTEXT: 2–4 sentences, just enough to follow
 ├─ ONE MAIN CHARACTER + ONE WILD ANECDOTE (the heart of the chapter)
-├─ SKIT (dialogue, 4–10 lines)
-├─ MONEY BEAT: what this meant economically (your niche edge)
+├─ MAP BEAT: what changed on the map, and who gained or lost
 ├─ FRAME CALLBACK (if it fits naturally)
 └─ BRIDGE: a closing line that pulls into the next chapter
 ```
@@ -121,7 +120,7 @@ Every chapter ends with a line that raises a question the next chapter answers.
 - **One character per chapter.** Don't introduce five names at once.
 - **One anecdote per chapter** that's strange enough to retell to a friend.
 - Big numbers always get a **relatable comparison**: "27 million: the whole population of Australia."
-- Change the visual every 5–10 seconds (map → archival image → chart → skit).
+- Change the visual every 5–10 seconds (map → archival image → chart → quote).
 
 ---
 
@@ -129,8 +128,7 @@ Every chapter ends with a line that raises a question the next chapter answers.
 
 | Device | Frequency | How to use it |
 |---|---|---|
-| **Dialogue skits** | 1 per chapter (every 2–4 min) | Historical figures speaking in modern, deadpan voices. Short lines, a punchline at the end. |
-| **"Look at this map"** | 1–2 per chapter | Tells the editor exactly where a map animation goes. Gives the viewer a sense of space. |
+| **"Look at this map"** | about 1 per chapter, only when a border or route changes | Tells the editor exactly where a map animation goes. Gives the viewer a sense of space. |
 | **Myth-busting** | 2–4 per video | Tell the fun legend, then: "That almost certainly never happened. But the fact that everybody believed it tells you everything." |
 | **Narrator reactions** | 3–5 per video | "When I was researching this, I genuinely had to stop for a second." A human voice, which matters for YouTube's originality rules. |
 | **Running gag** | 1 per video | A small joke that returns 2–3 times (e.g., "Russia has a lot of escapers"). Rewards viewers who stay. |
@@ -138,34 +136,20 @@ Every chapter ends with a line that raises a question the next chapter answers.
 | **Subscribe joke** | Once, at ~45–55% | Tied to the topic: "Subscribe. It's free. That's an even better deal than Alaska." |
 | **Cross-links** | 1–2 per video | Mention your other videos inside the story: "If you watched our Spain video, this will sound familiar." |
 
-### Skit format (for AI voice production)
-
-```
-[SKIT: Genoese banker / Philip II's treasurer]
-BANKER:     Your Majesty's silver fleet arrived?
-TREASURER:  It did. Forty tons.
-BANKER:     Wonderful. So you can repay the loan.
-TREASURER:  We spent it.
-BANKER:     The fleet arrived yesterday.
-TREASURER:  We spent it last year.
-```
-
-- Use **2–3 distinct AI voices** across the channel, kept the same so viewers recognize them.
-- Max 10 lines. The punchline is always the last line.
-- Alternative if voices are limited: on-screen text exchanges, letters, or telegram-style captions in Remotion.
+**No dialogue skits.** One narrator tells the whole story. Short speech bubbles (`say=`) are fine.
 
 ---
 
-## 7. The reveal (your niche edge)
+## 7. The reveal
 
-**Goal:** Explain the **economic mechanism** behind the story. History channels end on a political pattern. You end on how the money actually worked.
+**Goal:** Explain **why the map ended up that way**. Say what made this outcome win over the others that were possible. Trade, railways, armies, language and luck all count; name the main one and admit the rest.
 
 - Place it after the final chapter, before the ending.
-- Use one clear chart or animated money flow.
+- Use one clear before-and-after map.
 - Answer the "why" half of the opening question directly.
 
 **Template:**
-> So why did [paradox] happen? It comes down to [one mechanism]. [Explain in 3–5 simple sentences with one analogy.] [Show the chart.] That's the real reason [country] [outcome].
+> So why did [paradox] happen? It comes down to [one mechanism]. [Explain in 3–5 simple sentences with one analogy.] [Show the map.] That's the real reason [country] [outcome].
 
 ---
 
@@ -206,10 +190,11 @@ TREASURER:  We spent it last year.
 - [ ] Every chapter has one main character and one strange anecdote
 - [ ] Every chapter ends on a bridge, not a summary
 - [ ] At least one setup that pays off later
-- [ ] 1 skit per chapter
+- [ ] No dialogue skits: one narrator tells the whole story
 - [ ] At least 2 myth-busts with honest hedging
 - [ ] Every big number has a relatable comparison
-- [ ] The economic mechanism is explained with one visual
+- [ ] Why the map ended up that way is explained with one visual
+- [ ] Every map is dated, and disputed borders are called disputed
 - [ ] Ending calls back to the cold open
 - [ ] Next video teased with one hook line
 - [ ] All facts checked against sources
@@ -235,7 +220,7 @@ TREASURER:  We spent it last year.
 **Chapters:**
 1. **Cerro Rico.** The discovery at Potosí; the boom town that grew as large as major European cities (verify). *Main character: the mountain itself.*
 2. **The price of silver.** The mita forced-labor system. Handle the human cost with seriousness and without graphic detail. *Money beat: the true cost of "free" silver.*
-3. **The treasure fleets.** Convoys across the Atlantic, pirates and privateers. *Skit: a pirate disappointed by a fleet that already left.*
+3. **The treasure fleets.** Convoys across the Atlantic, pirates and privateers.
 4. **Philip II's wars.** The silver is spent before it arrives: the Netherlands, the Armada, endless wars. *Setup: the Genoese bankers.*
 5. **The bankruptcies.** Repeated defaults; the bankers keep lending anyway. *Payoff: why the Genoese still won.*
 6. **The price revolution.** More silver chasing the same goods: prices rise across Europe. *Myth-bust a popular oversimplification.*

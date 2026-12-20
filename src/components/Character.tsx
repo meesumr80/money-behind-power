@@ -8,15 +8,15 @@ export type Look = {
   trim?: string;
   skin?: string;
   hair?: string;
-  beard?: "full" | "goatee" | "mustache" | "none";
+  beard?: "full" | "goatee" | "mustache" | "whiskers" | "none";
   longHair?: boolean;
-  hat?: "crown" | "flatcap" | "beret" | "tricorne" | "helmet" | "hood" | "brim" | "chullo" | "futou" | "none";
+  hat?: "crown" | "flatcap" | "beret" | "tricorne" | "helmet" | "hood" | "brim" | "chullo" | "futou" | "pickelhaube" | "bicorne" | "tophat" | "shako" | "kepi" | "bald" | "none";
   hatColor?: string;
   collar?: boolean;
   robe?: boolean;
   prop?: Held;
 };
-export type Mood = "neutral" | "worried" | "angry" | "happy";
+export type Mood = "neutral" | "worried" | "angry" | "happy" | "shocked";
 
 const O = { stroke: ink, strokeWidth: 6, strokeLinejoin: "round", strokeLinecap: "round" } as const;
 
@@ -86,6 +86,55 @@ const Hat: React.FC<{ kind: Look["hat"]; color: string }> = ({ kind, color }) =>
           <path d="M112 92V48H188V92Z" fill={color} />
         </g>
       );
+    case "pickelhaube":
+      return (
+        <g {...O}>
+          <path d="M142 46L150 -14L158 46Z" fill="#E9B82E" />
+          <path d="M90 120Q88 46 150 42Q212 46 210 120Z" fill={color} />
+          <path d="M72 118Q150 92 228 118Q222 140 150 130Q78 140 72 118Z" fill={color} />
+          <path d="M150 66L162 84L182 88L166 100L150 116L134 100L118 88L138 84Z" fill="#E9B82E" strokeWidth={4} />
+        </g>
+      );
+    case "bicorne":
+      return (
+        <g {...O}>
+          <path d="M26 112Q60 34 150 30Q240 34 274 112Q210 92 150 124Q90 92 26 112Z" fill={color} />
+          <circle cx={196} cy={74} r={15} fill="#D8392B" strokeWidth={4} />
+          <circle cx={196} cy={74} r={6} fill="#FFFFFF" stroke="none" />
+        </g>
+      );
+    case "tophat":
+      return (
+        <g {...O}>
+          <path d="M100 108L94 -8Q150 -22 206 -8L200 108Z" fill={color} />
+          <path d="M60 112Q150 84 240 112Q230 134 150 126Q70 134 60 112Z" fill={color} />
+          <path d="M99 88Q150 76 201 88" fill="none" stroke="#8A8378" strokeWidth={10} />
+        </g>
+      );
+    case "shako":
+      return (
+        <g {...O}>
+          <path d="M92 118L104 8Q150 -2 196 8L208 118Q150 98 92 118Z" fill={color} />
+          <path d="M86 122Q150 98 214 122Q196 142 150 136Q104 142 86 122Z" fill="#2B2320" />
+          <circle cx={150} cy={58} r={17} fill="#E9B82E" strokeWidth={4} />
+        </g>
+      );
+    case "kepi":
+      return (
+        <g {...O}>
+          <path d="M90 116L98 48Q150 34 202 48L210 116Q150 96 90 116Z" fill={color} />
+          <path d="M93 96Q150 78 207 96L210 116Q150 96 90 116Z" fill="#D8392B" />
+          <path d="M96 118Q150 98 204 118Q216 142 150 138Q84 142 96 118Z" fill="#2B2320" />
+        </g>
+      );
+    case "bald":
+      return (
+        <g {...O}>
+          <path d="M92 168Q80 140 94 120Q104 128 104 150Z" fill={color} />
+          <path d="M208 168Q220 140 206 120Q196 128 196 150Z" fill={color} />
+          <path d="M98 222Q124 196 150 212Q176 196 202 222Q180 236 150 226Q120 236 98 222Z" fill={color} />
+        </g>
+      );
     default:
       return null;
   }
@@ -118,7 +167,8 @@ export const Character: React.FC<{
   const open = talking ? Math.max(0.12, Math.abs(Math.sin(t * 13) * Math.sin(t * 5.3 + 1))) : 0;
   const act = ACTIONS[action === "stand" && talking ? "talk" : action];
   const p = act.pose(t);
-  const brow = { neutral: 0, worried: -9, angry: 10, happy: -3 }[mood];
+  const brow = { neutral: 0, worried: -9, angry: 10, happy: -3, shocked: -7 }[mood];
+  const browY = mood === "shocked" ? 134 : 150;
   const hem = look.robe ? 560 : 476;
 
   const arm = (side: 1 | -1, angle: number, children?: React.ReactNode, swing = false) => (
@@ -186,19 +236,27 @@ export const Character: React.FC<{
           ) : null}
           {beard === "full" ? <path {...O} d="M88 184Q116 218 150 208Q184 218 212 184Q214 292 150 300Q86 292 88 184Z" fill={hair} /> : null}
           {beard === "goatee" ? <path {...O} d="M128 240Q150 230 172 240Q168 288 150 296Q132 288 128 240Z" fill={hair} /> : null}
+          {beard === "whiskers" ? (
+            <path {...O} d="M86 168Q76 250 116 262Q112 232 124 222Q138 208 150 216Q162 208 176 222Q188 232 184 262Q224 250 214 168L202 176Q200 214 178 208Q164 198 150 208Q136 198 122 208Q100 214 98 176Z" fill={hair} />
+          ) : null}
           {beard === "goatee" || beard === "mustache" ? <path d="M114 220Q134 204 150 214Q166 204 186 220" fill="none" stroke={hair} strokeWidth={11} strokeLinecap="round" /> : null}
-          {open > 0 ? (
+          {mood === "shocked" ? (
+            <ellipse cx={150} cy={234} rx={17} ry={19} fill="#5B1A16" stroke={ink} strokeWidth={5} />
+          ) : open > 0 ? (
             <ellipse cx={150} cy={232} rx={14 + open * 3} ry={3 + open * 13} fill="#5B1A16" stroke={ink} strokeWidth={4} />
           ) : (
             <path d={mood === "happy" ? "M134 228Q150 242 166 228" : mood === "worried" ? "M136 236Q150 226 164 236" : "M138 232H162"} fill="none" stroke={beard === "full" ? "#1A100A" : ink} strokeWidth={6} strokeLinecap="round" />
           )}
           <path d="M150 182Q162 200 148 203" fill="none" stroke={ink} strokeWidth={4} strokeLinecap="round" />
           {[124, 176].map((x) => (
-            <ellipse key={x} cx={x} cy={172} rx={8} ry={11 * blink} fill={ink} />
+            <g key={x}>
+              {mood === "shocked" ? <ellipse cx={x} cy={170} rx={19} ry={22} fill="#FFFFFF" stroke={ink} strokeWidth={5} /> : null}
+              <ellipse cx={x} cy={172} rx={8} ry={11 * blink} fill={ink} />
+            </g>
           ))}
           <g stroke={ink} strokeWidth={6} strokeLinecap="round">
-            <path d={`M110 ${150 - brow}L136 ${150 + brow}`} />
-            <path d={`M190 ${150 - brow}L164 ${150 + brow}`} />
+            <path d={`M110 ${browY - brow}L136 ${browY + brow}`} />
+            <path d={`M190 ${browY - brow}L164 ${browY + brow}`} />
           </g>
           {look.collar ? (
             <path {...O} strokeWidth={5} d="M92 262Q104 250 116 264Q128 250 140 264Q152 250 164 264Q176 250 188 264Q200 250 210 262Q206 290 150 292Q94 290 92 262Z" fill="#F6F3EC" />

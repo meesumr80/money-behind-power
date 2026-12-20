@@ -1,6 +1,7 @@
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { fonts, ink, paper } from "../brand";
 import type { SetName } from "../types";
+import { Countryside, Hall, Parliament, Railway, Rain, Street } from "./SetsEurope";
 import { Burning, Camp, China, Cloud, Deck, Galleon, Interior, Market, Mine, O, Sea, Snow, Study } from "./Sets";
 
 export const Paper: React.FC<{ color?: string; children?: React.ReactNode }> = ({ color = paper, children }) => (
@@ -172,6 +173,12 @@ export const SetBackdrop: React.FC<{ name: SetName }> = ({ name }) => {
         {name === "study" ? <Study t={t} /> : null}
         {name === "china" ? <China t={t} /> : null}
         {name === "snow" ? <Snow t={t} /> : null}
+        {name === "hall" ? <Hall t={t} /> : null}
+        {name === "parliament" ? <Parliament /> : null}
+        {name === "railway" ? <Railway t={t} /> : null}
+        {name === "street" ? <Street /> : null}
+        {name === "countryside" ? <Countryside t={t} /> : null}
+        {name === "rain" ? <Rain t={t} /> : null}
         {name === "stage" ? <Stage t={t} /> : null}
       </svg>
     </AbsoluteFill>

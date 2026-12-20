@@ -1,6 +1,7 @@
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { MapProps } from "../types";
 import { compareShapes, getPlace, project, regionCamera, regions } from "./geo";
+import { Marches, PlaceDots, PlaceNames, placesOf } from "./Marches";
 import { MapNote, WorldMap } from "./WorldMap";
 
 export const MapScene: React.FC<MapProps> = ({
@@ -9,6 +10,8 @@ export const MapScene: React.FC<MapProps> = ({
   highlight,
   countries = [],
   labels = [],
+  arrows = [],
+  clash = [],
   note,
   noteAt,
   tilt,
@@ -41,11 +44,24 @@ export const MapScene: React.FC<MapProps> = ({
   const focal = zoomTo && !regions[zoomTo] ? [zoomTo] : [];
   const ids = [...focal, ...labels.filter((l) => !focal.includes(l))];
 
+  // Same math as WorldMap with the map lying flat, so names can sit on top.
+  const flat = arrows.length > 0;
+  const onMap = (lon: number, lat: number): [number, number] => {
+    const [x, y] = project(lon, lat);
+    return [width / 2 + (x - camera.x) * camera.k, height / 2 + (y - camera.y) * camera.k];
+  };
+  const stops = placesOf(arrows, clash);
+
   return (
     <>
       <WorldMap
         camera={camera}
-        tilt={tilt}
+        tilt={flat ? 0 : tilt}
+        overlay={
+          flat
+            ? () => <PlaceDots ids={stops} at={onMap} />
+            : undefined
+        }
         countries={[...countries, ...(compare ? [compare.over] : [])]}
         fill={highlight ?? "red"}
         copies={
@@ -58,6 +74,10 @@ export const MapScene: React.FC<MapProps> = ({
           return { key: id, label: p.name, at: project(p.lon, p.lat), focal: focal.includes(id), from: (0.9 + i * 0.35) * fps };
         })}
       />
+      {stops.length <= 5 ? <PlaceNames ids={stops} clash={clash} at={onMap} /> : null}
+      <svg width={width} height={height} style={{ position: "absolute" }}>
+        <Marches arrows={arrows} clash={clash} at={onMap} />
+      </svg>
       <MapNote text={note} at={noteAt} />
     </>
   );

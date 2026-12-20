@@ -1,8 +1,8 @@
-import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
 import { loadFont as loadArchivo } from "@remotion/google-fonts/Archivo";
 import { loadFont as loadHand } from "@remotion/google-fonts/CaveatBrush";
 import { loadFont as loadFell } from "@remotion/google-fonts/IMFellEnglish";
 import { loadFont as loadCaslon } from "@remotion/google-fonts/LibreCaslonText";
+import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
 
 export const fonts = {
   /** The channel's lettering: labels, notes, speech, titles. */
@@ -11,10 +11,10 @@ export const fonts = {
   /** 17th-century type: letters and documents only. */
   document: loadFell("normal", { subsets: ["latin"], weights: ["400"] }).fontFamily,
   body: loadArchivo("normal", { subsets: ["latin", "latin-ext"], weights: ["500", "700"] }).fontFamily,
-  thumb: loadAnton("normal", { subsets: ["latin", "latin-ext"], weights: ["400"] }).fontFamily,
+  thumb: loadMontserrat("normal", { subsets: ["latin", "latin-ext"], weights: ["900"] }).fontFamily,
 };
 
-/** In-video palette. The navy/gold set below is for thumbnails. */
+/** In-video palette. */
 export const ink = "#221C17";
 export const paper = "#DAD2C2";
 export const fills = { red: "#D8392B", gold: "#E9B82E", blue: "#2F5FAE", green: "#4F8A4C" };

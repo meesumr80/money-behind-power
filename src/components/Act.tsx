@@ -3,7 +3,7 @@ import { ink } from "../brand";
 const O = { stroke: ink, strokeWidth: 6, strokeLinejoin: "round", strokeLinecap: "round" } as const;
 const SILVER = "#D9DEE4";
 
-export type Held = "coins" | "ledger" | "sword" | "spear" | "pickaxe" | "coin" | "ore" | "scroll" | "quill" | "torch" | "cloth" | "bread" | "none";
+export type Held = "coins" | "ledger" | "sword" | "spear" | "pickaxe" | "coin" | "ore" | "scroll" | "quill" | "torch" | "cloth" | "bread" | "pistol" | "rifle" | "none";
 export type Action = "stand" | "talk" | "walk" | "carry" | "dig" | "count" | "write" | "give" | "take" | "point" | "raise" | "cheer" | "shrug" | "refuse";
 type Pose = { r: number; l: number; lean?: number; hop?: number; step?: number; shake?: number; swing?: boolean };
 
@@ -62,6 +62,22 @@ export const HandItem: React.FC<{ kind?: Held }> = ({ kind }) => {
           <path d="M-7 -20L0 -190L7 -20Z" fill="#D5DBE2" />
           <path d="M-28 -18H28" strokeWidth={11} />
           <path d="M0 -14V22" strokeWidth={11} />
+        </g>
+      );
+    case "pistol":
+      return (
+        <g {...O} transform="rotate(-96)">
+          <path d="M-8 8L4 44L26 36L16 4Z" fill="#8B5E34" />
+          <path d="M-12 -14H96V4H-12Z" fill="#6B737C" />
+          <circle cx={22} cy={0} r={14} fill="#838C97" />
+        </g>
+      );
+    case "rifle":
+      return (
+        <g {...O}>
+          <path d="M0 150V-40" stroke="#8B5E34" strokeWidth={26} />
+          <path d="M0 -40V-260" strokeWidth={13} />
+          <path d="M0 -260V-320" stroke="#D5DBE2" strokeWidth={8} />
         </g>
       );
     case "spear":

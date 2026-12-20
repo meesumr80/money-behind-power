@@ -1,0 +1,702 @@
+[
+ {
+  "key": "a",
+  "center": [
+   18.2,
+   50.6
+  ],
+  "zoom": 4.3,
+  "lands": [
+   {
+    "story": "germany",
+    "ids": [
+     "prussia",
+     "wetzlar"
+    ],
+    "color": "#1F6BFF"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "austria"
+    ],
+    "color": "#F5B301"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "bavaria",
+     "palatinate"
+    ],
+    "color": "#38B6F0"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "hanover"
+    ],
+    "color": "#F0731D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "saxony"
+    ],
+    "color": "#2E9E5B"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "wurttemberg"
+    ],
+    "color": "#E0241B"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "baden"
+    ],
+    "color": "#9B3FD1"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "hohenzollern"
+    ],
+    "color": "#E85D9A"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "mecklenburg-strelitz"
+    ],
+    "color": "#7BC043"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "hesse"
+    ],
+    "color": "#F08A1D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "nassau"
+    ],
+    "color": "#00A99D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "waldeck"
+    ],
+    "color": "#C94F2D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "lippe-detmold"
+    ],
+    "color": "#B58BE8"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "brunswick"
+    ],
+    "color": "#E85D9A"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "anhalt"
+    ],
+    "color": "#7BC043"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "mecklenburg-schwerin"
+    ],
+    "color": "#F08A1D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "thuringia"
+    ],
+    "color": "#00A99D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "lubeck"
+    ],
+    "color": "#C94F2D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "oldenburg"
+    ],
+    "color": "#B58BE8"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "upper-hesse"
+    ],
+    "color": "#E85D9A"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "electoral-hesse"
+    ],
+    "color": "#7BC043"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "bremen"
+    ],
+    "color": "#F08A1D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "cuxhaven"
+    ],
+    "color": "#00A99D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "holstein"
+    ],
+    "color": "#C94F2D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "hamburg"
+    ],
+    "color": "#B58BE8"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "schaumburg-lippe"
+    ],
+    "color": "#E85D9A"
+   }
+  ],
+  "labels": [
+   {
+    "text": "1815",
+    "at": [
+     19.6,
+     51.9
+    ],
+    "size": 60,
+    "color": "#FFFFFF"
+   }
+  ],
+  "people": [
+   {
+    "src": "02-thumbnails/cutouts/wilhelm.png",
+    "x": 555,
+    "y": 26,
+    "h": 1120
+   }
+  ],
+  "title": [
+   {
+    "text": "HOW DID THIS",
+    "size": 74
+   },
+   {
+    "text": "BECOME *GERMANY?*",
+    "size": 86
+   }
+  ]
+ },
+ {
+  "key": "b",
+  "center": [
+   21,
+   50.9
+  ],
+  "zoom": 4.0,
+  "lands": [
+   {
+    "story": "germany",
+    "ids": [
+     "bavaria",
+     "palatinate",
+     "hanover",
+     "saxony",
+     "wurttemberg",
+     "baden",
+     "hohenzollern",
+     "mecklenburg-strelitz",
+     "hesse",
+     "nassau",
+     "waldeck",
+     "lippe-detmold",
+     "brunswick",
+     "anhalt",
+     "mecklenburg-schwerin",
+     "thuringia",
+     "lubeck",
+     "oldenburg",
+     "upper-hesse",
+     "electoral-hesse",
+     "bremen",
+     "cuxhaven",
+     "holstein",
+     "hamburg",
+     "schaumburg-lippe"
+    ],
+    "color": "#F5B301"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "prussia",
+     "wetzlar"
+    ],
+    "color": "#1F6BFF"
+   }
+  ],
+  "arrows": [
+   {
+    "from": [
+     14,
+     52.6
+    ],
+    "to": [
+     9.6,
+     52.6
+    ],
+    "bend": 30,
+    "width": 22
+   },
+   {
+    "from": [
+     13.2,
+     51.9
+    ],
+    "to": [
+     11.5,
+     49.2
+    ],
+    "bend": -30,
+    "width": 22
+   },
+   {
+    "from": [
+     12.5,
+     53.2
+    ],
+    "to": [
+     9.9,
+     54.2
+    ],
+    "bend": 20,
+    "width": 18
+   }
+  ],
+  "people": [
+   {
+    "src": "02-thumbnails/cutouts/ludwig.png",
+    "x": 735,
+    "y": 40,
+    "h": 900,
+    "flip": true
+   },
+   {
+    "src": "02-thumbnails/cutouts/wilhelm.png",
+    "x": 455,
+    "y": 70,
+    "h": 1060
+   }
+  ],
+  "title": [
+   {
+    "text": "HOW DID",
+    "size": 74
+   },
+   {
+    "text": "*PRUSSIA* WIN?",
+    "size": 96
+   }
+  ]
+ },
+ {
+  "key": "c",
+  "center": [
+   11.6,
+   50.4
+  ],
+  "zoom": 4.3,
+  "lands": [
+   {
+    "story": "germany",
+    "ids": [
+     "prussia",
+     "wetzlar"
+    ],
+    "color": "#1F6BFF"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "austria"
+    ],
+    "color": "#F5B301"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "bavaria",
+     "palatinate"
+    ],
+    "color": "#38B6F0"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "hanover"
+    ],
+    "color": "#F0731D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "saxony"
+    ],
+    "color": "#2E9E5B"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "wurttemberg"
+    ],
+    "color": "#E0241B"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "baden"
+    ],
+    "color": "#9B3FD1"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "hohenzollern"
+    ],
+    "color": "#E85D9A"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "mecklenburg-strelitz"
+    ],
+    "color": "#7BC043"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "hesse"
+    ],
+    "color": "#F08A1D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "nassau"
+    ],
+    "color": "#00A99D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "waldeck"
+    ],
+    "color": "#C94F2D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "lippe-detmold"
+    ],
+    "color": "#B58BE8"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "brunswick"
+    ],
+    "color": "#E85D9A"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "anhalt"
+    ],
+    "color": "#7BC043"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "mecklenburg-schwerin"
+    ],
+    "color": "#F08A1D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "thuringia"
+    ],
+    "color": "#00A99D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "lubeck"
+    ],
+    "color": "#C94F2D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "oldenburg"
+    ],
+    "color": "#B58BE8"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "upper-hesse"
+    ],
+    "color": "#E85D9A"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "electoral-hesse"
+    ],
+    "color": "#7BC043"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "bremen"
+    ],
+    "color": "#F08A1D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "cuxhaven"
+    ],
+    "color": "#00A99D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "holstein"
+    ],
+    "color": "#C94F2D"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "hamburg"
+    ],
+    "color": "#B58BE8"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "schaumburg-lippe"
+    ],
+    "color": "#E85D9A"
+   }
+  ],
+  "people": [
+   {
+    "src": "02-thumbnails/cutouts/napoleon.png",
+    "x": -90,
+    "y": 10,
+    "h": 860
+   },
+   {
+    "src": "02-thumbnails/cutouts/wilhelm.png",
+    "x": 735,
+    "y": 40,
+    "h": 1000
+   }
+  ],
+  "title": [
+   {
+    "text": "39 STATES",
+    "size": 84
+   },
+   {
+    "text": "INTO *ONE?*",
+    "size": 100
+   }
+  ]
+ },
+ {
+  "key": "d",
+  "center": [
+   15.6,
+   51.0
+  ],
+  "zoom": 3.3,
+  "lands": [
+   {
+    "story": "germany",
+    "ids": [
+     "france"
+    ],
+    "color": "#9B3FD1"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "austria"
+    ],
+    "color": "#F5B301"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "denmark",
+     "schleswig",
+     "holstein"
+    ],
+    "color": "#E0241B"
+   },
+   {
+    "story": "germany",
+    "ids": [
+     "prussia",
+     "wetzlar",
+     "hohenzollern",
+     "hanover",
+     "electoral-hesse",
+     "nassau",
+     "schleswig",
+     "holstein",
+     "cuxhaven",
+     "saxony",
+     "mecklenburg-strelitz",
+     "waldeck",
+     "lippe-detmold",
+     "brunswick",
+     "anhalt",
+     "mecklenburg-schwerin",
+     "thuringia",
+     "lubeck",
+     "oldenburg",
+     "upper-hesse",
+     "bremen",
+     "hamburg",
+     "schaumburg-lippe"
+    ],
+    "color": "#1F6BFF"
+   }
+  ],
+  "arrows": [
+   {
+    "from": [
+     12.5,
+     52.8
+    ],
+    "to": [
+     9.4,
+     55.6
+    ],
+    "bend": 30,
+    "width": 20
+   },
+   {
+    "from": [
+     13.5,
+     52
+    ],
+    "to": [
+     15,
+     48.8
+    ],
+    "bend": -30,
+    "width": 24
+   },
+   {
+    "from": [
+     10,
+     51.6
+    ],
+    "to": [
+     4.2,
+     48.6
+    ],
+    "bend": 30,
+    "width": 24
+   }
+  ],
+  "labels": [
+   {
+    "text": "1864",
+    "at": [
+     5.6,
+     55.7
+    ],
+    "size": 50,
+    "color": "#FFFFFF"
+   },
+   {
+    "text": "1866",
+    "at": [
+     16.0,
+     47.95
+    ],
+    "size": 50,
+    "color": "#FFFFFF"
+   },
+   {
+    "text": "1870",
+    "at": [
+     1.6,
+     49.2
+    ],
+    "size": 50,
+    "color": "#FFFFFF"
+   }
+  ],
+  "people": [
+   {
+    "src": "02-thumbnails/cutouts/wilhelm.png",
+    "x": 600,
+    "y": 26,
+    "h": 1080
+   }
+  ],
+  "title": [
+   {
+    "text": "3 WARS,",
+    "size": 84
+   },
+   {
+    "text": "*ONE COUNTRY?*",
+    "size": 92
+   }
+  ]
+ }
+]
