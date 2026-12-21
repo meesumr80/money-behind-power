@@ -171,6 +171,7 @@ export const parseScript = (md) => {
         line: i + 1,
         chapter: chapter?.key,
         chapterTitle: chapter?.title,
+        sfx: opts.sfx,
         seconds: opts.seconds ? Number(opts.seconds) : undefined,
         cast: type === "skit" ? list(value).map((s) => s.toLowerCase()) : undefined,
         props,

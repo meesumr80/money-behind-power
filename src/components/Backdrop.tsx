@@ -2,6 +2,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remo
 import { fonts, ink, paper } from "../brand";
 import type { SetName } from "../types";
 import { Countryside, Hall, Parliament, Railway, Rain, Street } from "./SetsEurope";
+import { DryField, Durbar, Fort, Office, Riverside, Tent } from "./SetsIndia";
 import { Burning, Camp, China, Cloud, Deck, Galleon, Interior, Market, Mine, O, Sea, Snow, Study } from "./Sets";
 
 export const Paper: React.FC<{ color?: string; children?: React.ReactNode }> = ({ color = paper, children }) => (
@@ -174,11 +175,17 @@ export const SetBackdrop: React.FC<{ name: SetName }> = ({ name }) => {
         {name === "china" ? <China t={t} /> : null}
         {name === "snow" ? <Snow t={t} /> : null}
         {name === "hall" ? <Hall t={t} /> : null}
-        {name === "parliament" ? <Parliament /> : null}
+        {name === "parliament" || name === "commons" ? <Parliament commons={name === "commons"} /> : null}
         {name === "railway" ? <Railway t={t} /> : null}
-        {name === "street" ? <Street /> : null}
+        {name === "street" || name === "london" ? <Street london={name === "london"} /> : null}
         {name === "countryside" ? <Countryside t={t} /> : null}
         {name === "rain" ? <Rain t={t} /> : null}
+        {name === "durbar" ? <Durbar /> : null}
+        {name === "tent" ? <Tent t={t} /> : null}
+        {name === "riverside" ? <Riverside t={t} /> : null}
+        {name === "dryfield" ? <DryField t={t} /> : null}
+        {name === "fort" || name === "fort-fire" ? <Fort t={t} burning={name === "fort-fire"} /> : null}
+        {name === "office" ? <Office /> : null}
         {name === "stage" ? <Stage t={t} /> : null}
       </svg>
     </AbsoluteFill>

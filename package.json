@@ -32,6 +32,7 @@
     "studio": "remotion studio",
     "new": "node scripts/new-video.mjs",
     "stock": "node scripts/stock.mjs",
+    "sfx": "node scripts/sfx.mjs",
     "thumbs": "node scripts/thumbs.mjs",
     "narration": "node scripts/narration.mjs",
     "transcribe": "node scripts/transcribe.mjs",

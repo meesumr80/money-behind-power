@@ -246,6 +246,86 @@ export const FloorProp: React.FC<{ kind: string; k: number }> = ({ kind, k }) =>
           <rect x={-165} y={-120} width={330} height={34} fill="#A9744A" />
         </>,
       );
+    case "teachest":
+      return scaled(
+        <>
+          <rect x={-120} y={-170} width={240} height={170} fill="#C99A5E" />
+          <path d="M-120 -136H120M-120 -34H120" strokeWidth={6} />
+          <path d="M-120 -170V0M120 -170V0" stroke="#7A4E2C" strokeWidth={12} />
+          <path d="M-30 -60Q-66 -110 0 -122Q66 -110 30 -60Q0 -44 -30 -60ZM0 -122V-52" fill="#5D8A4C" />
+        </>,
+      );
+    case "tortoise":
+      return scaled(
+        <>
+          <path d="M-150 -50L-160 0H-104L-96 -50ZM70 -50L80 0H136L126 -50Z" fill="#8C8466" />
+          <path d="M130 -70Q190 -90 196 -150Q206 -186 240 -176Q276 -166 266 -138Q256 -120 236 -122Q226 -50 140 -34Z" fill="#9A9272" />
+          <circle cx={246} cy={-154} r={6} fill={ink} stroke="none" />
+          <path d="M240 -134H262" strokeWidth={4} />
+          <path d="M-184 -44Q-176 -200 -10 -210Q156 -200 164 -44Q-10 -14 -184 -44Z" fill="#6B6A4C" />
+          <path d="M-120 -56L-96 -124L-40 -144L-10 -100L-30 -42M-96 -124L-120 -156M-40 -144L-30 -206M-10 -100L52 -108L92 -50M52 -108L76 -150L40 -200M76 -150L130 -130" fill="none" strokeWidth={5} />
+        </>,
+      );
+    case "tiger":
+      return scaled(
+        <>
+          <path d="M-250 0Q-262 -56 -200 -60H140Q196 -60 200 -20V0Z" fill="#C23A2B" />
+          <path d="M140 -60V-12M-200 -60H150" strokeWidth={5} />
+          <circle cx={190} cy={-64} r={34} fill="#EFC59F" />
+          <path d="M158 -80Q190 -124 226 -80Z" fill="#2B2320" />
+          <ellipse cx={196} cy={-50} rx={8} ry={10} fill="#5B1A16" strokeWidth={3} />
+          <path d="M-190 -70V-170Q-190 -230 -110 -230H110Q160 -230 150 -160L140 -64H90L80 -130H-110L-130 -70Z" fill="#E8962E" />
+          <path d="M-190 -190Q-270 -200 -260 -280" fill="none" strokeWidth={26} />
+          <path d="M-190 -190Q-270 -200 -260 -280" fill="none" stroke="#E8962E" strokeWidth={14} />
+          <path d="M96 -220Q90 -290 160 -290Q236 -288 232 -222Q226 -150 164 -150Q104 -152 96 -220Z" fill="#E8962E" />
+          <circle cx={112} cy={-284} r={18} fill="#E8962E" />
+          <circle cx={212} cy={-284} r={18} fill="#E8962E" />
+          <path d="M128 -186Q164 -208 204 -186Q196 -152 164 -152Q134 -152 128 -186Z" fill="#FFFFFF" />
+          <path d="M140 -184l8 16l8 -16l8 16l8 -16l8 16l8 -16" fill="none" strokeWidth={4} />
+          <circle cx={144} cy={-232} r={8} fill={ink} stroke="none" />
+          <circle cx={190} cy={-232} r={8} fill={ink} stroke="none" />
+          <path d="M-140 -228V-180M-90 -228V-170M-40 -228V-180M10 -228V-170M60 -228V-180M166 -288V-258" strokeWidth={13} />
+        </>,
+      );
+    case "peacock":
+      return scaled(
+        <>
+          {Array.from({ length: 9 }, (_, i) => (
+            <g key={i} transform={`translate(0 -250) rotate(${-80 + i * 20})`}>
+              <path d="M0 0Q-34 -110 0 -190Q34 -110 0 0Z" fill="#2E8A7A" />
+              <circle cy={-140} r={15} fill="#E9B82E" strokeWidth={4} />
+              <circle cy={-140} r={6} fill="#2F5FAE" stroke="none" />
+            </g>
+          ))}
+          <path d="M-120 -90V-280Q0 -360 120 -280V-90Z" fill="#E9B82E" />
+          <path d="M-84 -100V-258Q0 -318 84 -258V-100Z" fill="#8E2F33" />
+          <rect x={-150} y={-120} width={300} height={54} fill="#E9B82E" />
+          <path d="M-130 -66V0M130 -66V0" strokeWidth={26} />
+          <path d="M-130 -66V0M130 -66V0" stroke="#E9B82E" strokeWidth={14} />
+          {[-100, -50, 0, 50, 100].map((x, i) => (
+            <circle key={x} cx={x} cy={-93} r={11} fill={i % 2 ? "#D8392B" : "#2E9A6B"} strokeWidth={4} />
+          ))}
+        </>,
+      );
+    // An armchair on a dining table. Whoever is first in the cast sits on it.
+    case "throne-back":
+      return scaled(<path d="M-130 -200V-440Q-130 -520 0 -530Q130 -520 130 -440V-200Z" fill="#7A4E2C" />);
+    case "throne":
+      return scaled(
+        <>
+          <path d="M-250 -150V0M250 -150V0" strokeWidth={34} />
+          <path d="M-250 -150V0M250 -150V0" stroke="#8B5A32" strokeWidth={22} />
+          <rect x={-310} y={-176} width={620} height={30} fill="#A9744A" />
+          <path d="M-150 -176V-300Q-150 -330 -120 -330H-96V-250H96V-330H120Q150 -330 150 -300V-176Z" fill="#7A4E2C" />
+          <path d="M-100 -262Q0 -240 100 -262L118 -120Q80 -96 40 -120Q0 -96 -40 -120Q-80 -96 -118 -120Z" fill="#F4EBD6" />
+          {[[-70, -210], [0, -196], [70, -210], [-44, -150], [44, -150]].map(([x, y]) => (
+            <g key={`${x}${y}`} strokeWidth={3}>
+              <circle cx={x} cy={y} r={14} fill="#C2467A" />
+              <circle cx={x} cy={y} r={5} fill="#E9B82E" stroke="none" />
+            </g>
+          ))}
+        </>,
+      );
     case "scales":
       return scaled(
         <>

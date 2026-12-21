@@ -1,0 +1,275 @@
+[
+ {
+  "key": "a",
+  "center": [
+   86.5,
+   19.5
+  ],
+  "zoom": 2.5,
+  "lands": [
+   {
+    "story": "india",
+    "ids": [
+     "company-1857"
+    ],
+    "color": "#E0241B"
+   },
+   {
+    "story": "india",
+    "ids": [
+     "princes-1857"
+    ],
+    "color": "#F2897F"
+   }
+  ],
+  "labels": [
+   {
+    "text": "1857",
+    "at": [
+     78.6,
+     22.6
+    ],
+    "size": 64,
+    "color": "#FFFFFF"
+   }
+  ],
+  "people": [
+   {
+    "src": "02-thumbnails/cutouts/clive.png",
+    "x": 640,
+    "y": 20,
+    "h": 860
+   }
+  ],
+  "title": [
+   {
+    "text": "HOW DID A",
+    "size": 74
+   },
+   {
+    "text": "*COMPANY* DO THIS?",
+    "size": 84
+   }
+  ]
+ },
+ {
+  "key": "b",
+  "center": [
+   84,
+   19.5
+  ],
+  "zoom": 2.5,
+  "lands": [
+   {
+    "story": "india",
+    "ids": [
+     "company-1803"
+    ],
+    "color": "#E0241B"
+   },
+   {
+    "story": "india",
+    "ids": [
+     "maratha-1803"
+    ],
+    "color": "#F5B301"
+   },
+   {
+    "story": "india",
+    "ids": [
+     "princes-1803"
+    ],
+    "color": "#F2897F"
+   }
+  ],
+  "arrows": [
+   {
+    "from": [
+     87.5,
+     23.8
+    ],
+    "to": [
+     79.5,
+     26.6
+    ],
+    "bend": -30,
+    "width": 24
+   },
+   {
+    "from": [
+     80,
+     14
+    ],
+    "to": [
+     76.5,
+     19.5
+    ],
+    "bend": 30,
+    "width": 24
+   }
+  ],
+  "people": [
+   {
+    "src": "02-thumbnails/cutouts/zafar.png",
+    "x": 735,
+    "y": 40,
+    "h": 800
+   },
+   {
+    "src": "02-thumbnails/cutouts/clive.png",
+    "x": 470,
+    "y": 110,
+    "h": 820
+   }
+  ],
+  "title": [
+   {
+    "text": "100 YEARS.",
+    "size": 74
+   },
+   {
+    "text": "*ONE COMPANY.*",
+    "size": 92
+   }
+  ]
+ },
+ {
+  "key": "c",
+  "center": [
+   84.5,
+   19.5
+  ],
+  "zoom": 2.5,
+  "lands": [
+   {
+    "story": "india",
+    "ids": [
+     "bengal"
+    ],
+    "color": "#2E9E5B"
+   },
+   {
+    "story": "india",
+    "ids": [
+     "maratha-1739"
+    ],
+    "color": "#F5B301"
+   },
+   {
+    "story": "india",
+    "ids": [
+     "nizam-1739"
+    ],
+    "color": "#00A99D"
+   },
+   {
+    "story": "india",
+    "ids": [
+     "mysore-1756"
+    ],
+    "color": "#9B3FD1"
+   },
+   {
+    "story": "india",
+    "ids": [
+     "oudh"
+    ],
+    "color": "#38B6F0"
+   }
+  ],
+  "people": [
+   {
+    "src": "02-thumbnails/cutouts/tipu.png",
+    "x": 700,
+    "y": 60,
+    "h": 780
+   }
+  ],
+  "title": [
+   {
+    "text": "WHO COULD",
+    "size": 78
+   },
+   {
+    "text": "*STOP THEM?*",
+    "size": 100
+   }
+  ],
+  "arrows": [
+   {
+    "from": [
+     88.5,
+     17
+    ],
+    "to": [
+     87.6,
+     21.6
+    ],
+    "bend": 20,
+    "width": 22
+   }
+  ]
+ },
+ {
+  "key": "d",
+  "center": [
+   86,
+   20
+  ],
+  "zoom": 2.5,
+  "lands": [
+   {
+    "story": "india",
+    "ids": [
+     "company-1857"
+    ],
+    "color": "#E0241B"
+   },
+   {
+    "story": "india",
+    "ids": [
+     "princes-1857"
+    ],
+    "color": "#E0241B"
+   }
+  ],
+  "labels": [
+   {
+    "text": "300,000",
+    "at": [
+     78.6,
+     24
+    ],
+    "size": 66,
+    "color": "#FFFFFF"
+   },
+   {
+    "text": "SOLDIERS",
+    "at": [
+     78.6,
+     21.8
+    ],
+    "size": 46,
+    "color": "#FFFFFF"
+   }
+  ],
+  "people": [
+   {
+    "src": "02-thumbnails/cutouts/clive.png",
+    "x": 640,
+    "y": 20,
+    "h": 860
+   }
+  ],
+  "title": [
+   {
+    "text": "NOT A COUNTRY.",
+    "size": 76
+   },
+   {
+    "text": "*A COMPANY.*",
+    "size": 100
+   }
+  ]
+ }
+]

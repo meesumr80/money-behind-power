@@ -241,6 +241,8 @@ And the silver didn't stay in Spain for long.
 [S21 | ACT: merchant:give, treasurer:take@happy set=mountains props=coins:grow pass=coin]
 ```
 
+**Sound effects** are chosen by `npm run sync` from what a scene shows (set, action, props, marches, battles) and stay quiet under the voice. To overrule one scene: `sfx="splash,growl@2.5"` (these sounds instead, at seconds into the scene) or `sfx=none` for serious moments. The sounds and their levels are in `public/shared/sfx/library.json`: CC0 from BigSoundBank.com, no credit required. `npm run sfx` downloads new ones.
+
 - Person: `who:action(held)@mood*count`. `who` is a name in `public/shared/characters/characters.json`, or `llama`.
 - Actions: stand, talk, walk, carry, dig, count, write, give, take, point, raise, cheer, shrug, refuse
 - Held: coin, ore, scroll, quill, torch, cloth, bread, pickaxe, sword, spear, pistol, rifle, ledger · Moods: neutral, worried, angry, happy, shocked

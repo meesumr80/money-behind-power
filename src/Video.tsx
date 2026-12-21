@@ -107,6 +107,20 @@ export const Video: React.FC<{ id: string }> = ({ id }) => {
           </Sequence>
         ))}
 
+      {(m.sfx ?? []).map((s, i) => {
+        const length = Math.max(2, f(s.seconds));
+        // Ends softly, also when it is cut short; long sounds start softly too.
+        const soft = Math.min(length / 2, s.seconds > 5 ? 12 : 4);
+        return (
+          <Sequence key={`sfx${i}`} name={`Sound: ${s.name}`} layout="none" from={f(s.at)} durationInFrames={length}>
+            <Audio
+              src={staticFile(`shared/sfx/${s.name}.mp3`)}
+              volume={(frame) => s.volume * Math.min(1, s.seconds > 5 ? (frame + 1) / soft : 1, Math.max(0, (length - frame) / soft))}
+            />
+          </Sequence>
+        );
+      })}
+
       {m.music.map((track, i) => {
         const from = f(track.from);
         const end = m.music[i + 1] ? f(m.music[i + 1].from) : durationInFrames;

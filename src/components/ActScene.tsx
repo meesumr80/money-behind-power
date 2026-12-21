@@ -43,6 +43,9 @@ export const ActScene: React.FC<ActProps> = ({ cast, set = "palace", props = [],
   const spots = n <= 1 ? [1430, 490, 1750] : n === 2 ? [960, 250, 1670] : n === 3 ? [(xOf(0) + xOf(1)) / 2, (xOf(1) + xOf(2)) / 2, 130] : [960, 150, 1770];
   const through = interpolate(frame, [0.3 * fps, durationInFrames * 0.85], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
+  // Whoever comes first sits on the armchair throne.
+  const onThrone = props.some((p) => p.kind === "throne");
+
   // Lines take turns along the row of people; the last one stays up.
   const each = say ? Math.max(1.6, (durationInFrames / fps - 0.8) / say.length) : 0;
   const line = say ? Math.min(say.length - 1, Math.floor((t - 0.5) / each)) : -1;
@@ -52,17 +55,25 @@ export const ActScene: React.FC<ActProps> = ({ cast, set = "palace", props = [],
     <AbsoluteFill>
       <AbsoluteFill style={{ scale: String(1 + 0.05 * (frame / durationInFrames)), transformOrigin: "50% 70%" }}>
         <SetBackdrop name={set} />
+        {onThrone ? (
+          <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
+            <g transform={`translate(${spots[0]} ${GROUND + 26})`}>
+              <FloorProp kind="throne-back" k={1} />
+            </g>
+          </svg>
+        ) : null}
         {cast.map(({ who, action = "stand", held, mood }, i) => {
           const c = characters[who];
           const llama = who === "llama";
           if (!c && !llama) throw new Error(`"${who}" is not in public/shared/characters/characters.json`);
           const moving = action === "walk" || action === "carry";
-          const h = llama ? tall * 0.84 : tall;
-          const w = llama ? h * 0.95 : (tall * 300) / 620;
+          const seated = onThrone && i === 0;
+          const h = llama ? tall * 0.84 : seated ? 500 : tall;
+          const w = llama ? h * 0.95 : (h * 300) / 620;
           const style = {
             position: "absolute",
-            left: xOf(i) - w / 2 + (moving ? (frame / durationInFrames - 0.5) * 460 : 0),
-            top: GROUND - h + (n > 3 ? (i % 2) * 34 : 0),
+            left: (seated ? spots[0] : xOf(i)) - w / 2 + (moving ? (frame / durationInFrames - 0.5) * 460 : 0),
+            top: GROUND - h - (seated ? 130 : 0) + (n > 3 ? (i % 2) * 34 : 0),
             zIndex: i % 2,
           } as const;
           const body = llama ? (
@@ -73,7 +84,7 @@ export const ActScene: React.FC<ActProps> = ({ cast, set = "palace", props = [],
               mood={mood ?? c.mood}
               action={action}
               held={held}
-              height={tall}
+              height={h}
               seed={i + 1}
               flip={!moving && n > 1 && i >= n / 2}
               talking={speaker === i && t < 0.5 + line * each + 1.4}

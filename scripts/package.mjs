@@ -27,11 +27,15 @@ if (kept.length < 3) console.warn("! YouTube needs at least 3 chapters.");
 if (m.draft) console.warn("! Chapter times are estimates until the real narration is synced.");
 
 const seen = new Set();
-const sources = [...readText(path.join(dir, "03-research.md")).matchAll(/^\|\s*F\d+\s*\|([^|]*)\|([^|]*)\|([^|]*)\|/gm)]
+const found = [...readText(path.join(dir, "03-research.md")).matchAll(/^\|\s*F\d+\s*\|([^|]*)\|([^|]*)\|([^|]*)\|/gm)]
   .map((r) => ({ name: r[2].trim(), link: r[3].trim() }))
-  .filter((s) => /^https?:/.test(s.link) && !seen.has(s.link) && seen.add(s.link))
-  .map((s) => `- ${s.name} — ${s.link}`)
-  .join("\n");
+  .filter((s) => /^https?:/.test(s.link) && !seen.has(s.link) && seen.add(s.link));
+// Wikipedia articles share one line of titles: thirty links would break the 5,000 character limit.
+const wiki = found.filter((s) => s.name.startsWith("Wikipedia, "));
+const sources = [
+  ...found.filter((s) => !wiki.includes(s)).map((s) => `- ${s.name} — ${s.link}`),
+  ...(wiki.length ? [`- Wikipedia articles: ${wiki.map((s) => s.name.slice(11)).join("; ")}`] : []),
+].join("\n");
 
 const credits = readJson(path.join(dir, "06-credits.json"), []);
 const ai = credits.filter((c) => /^AI/i.test(c.license));

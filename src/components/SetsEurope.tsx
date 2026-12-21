@@ -36,8 +36,9 @@ export const Hall: React.FC<{ t: number }> = ({ t }) => (
 );
 
 /** St. Paul's Church in Frankfurt, 1848. */
-export const Parliament: React.FC = () => (
-  <Interior wall="#E5DCC6" floor="#8B5A32">
+/** The black, red and gold flag of 1848; the House of Commons has green benches and no flag. */
+export const Parliament: React.FC<{ commons?: boolean }> = ({ commons }) => (
+  <Interior wall={commons ? "#C7A77C" : "#E5DCC6"} floor="#8B5A32">
     {[80, 330, 1390, 1640].map((x) => (
       <path key={x} {...O} d={`M${x} 430V190A100 100 0 0 1 ${x + 200} 190V430Z`} fill="#BFD9EA" strokeWidth={10} />
     ))}
@@ -48,7 +49,7 @@ export const Parliament: React.FC = () => (
         <path d={`M${14 + i * 116} 474q26 -14 52 0`} fill="none" />
       </g>
     ))}
-    {["#2B2320", "#B3302A", "#E9B82E"].map((c, i) => (
+    {(commons ? [] : ["#2B2320", "#B3302A", "#E9B82E"]).map((c, i) => (
       <rect key={c} {...O} x={650} y={40 + i * 60} width={620} height={60} fill={c} />
     ))}
     <g {...O}>
@@ -58,8 +59,8 @@ export const Parliament: React.FC = () => (
     </g>
     {[0, 1].map((r) => (
       <g key={r} {...O}>
-        <rect x={-10} y={700 + r * 70} width={600 - r * 60} height={80} fill={r ? "#A9744A" : "#8B5A32"} />
-        <rect x={1330 + r * 60} y={700 + r * 70} width={620} height={80} fill={r ? "#A9744A" : "#8B5A32"} />
+        <rect x={-10} y={700 + r * 70} width={600 - r * 60} height={80} fill={commons ? (r ? "#4F8058" : "#3C6A47") : r ? "#A9744A" : "#8B5A32"} />
+        <rect x={1330 + r * 60} y={700 + r * 70} width={620} height={80} fill={commons ? (r ? "#4F8058" : "#3C6A47") : r ? "#A9744A" : "#8B5A32"} />
       </g>
     ))}
   </Interior>
@@ -113,8 +114,8 @@ export const Railway: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-/** Unter den Linden in Berlin, with the Brandenburg Gate. */
-export const Street: React.FC = () => (
+/** Unter den Linden in Berlin with the Brandenburg Gate, or London with St Paul's. */
+export const Street: React.FC<{ london?: boolean }> = ({ london }) => (
   <>
     <rect width={1920} height={1080} fill="#D6E2E6" />
     <Cloud x={300} y={60} />
@@ -126,6 +127,27 @@ export const Street: React.FC = () => (
         {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={x + 30 + c * 76} y={350 + r * 130 - (i % 2) * 40} width={46} height={78} fill="#5C7A92" strokeWidth={4} />))}
       </g>
     ))}
+    {london ? (
+    <g {...O} fill="#E6E1D4">
+      <path d="M690 830V470H1230V830Z" />
+      <path d="M760 470V400H1160V470Z" />
+      <path d="M790 400V300H1130V400Z" />
+      <path d="M810 300Q820 110 960 100Q1100 110 1110 300Z" fill="#8E9BA3" />
+      <path d="M890 292Q890 160 946 106M1030 292Q1030 160 974 106" fill="none" strokeWidth={4} />
+      <path d="M930 104V56H990V104Z" />
+      <path d="M960 56V6M942 26H978" strokeWidth={8} />
+      {[640, 1170].map((x) => (
+        <g key={x}>
+          <rect x={x} y={380} width={110} height={450} />
+          <path d={`M${x - 8} 380L${x + 55} 270L${x + 118} 380Z`} fill="#8E9BA3" />
+          <circle cx={x + 55} cy={440} r={30} fill="#FFFFFF" strokeWidth={5} />
+        </g>
+      ))}
+      {[800, 850, 900, 950, 1000, 1050, 1100].map((x) => <path key={x} d={`M${x} 310V392`} strokeWidth={6} />)}
+      <path d="M740 560L960 480L1180 560Z" />
+      {[770, 850, 930, 1010, 1090].map((x) => <rect key={x} x={x} y={560} width={34} height={240} />)}
+    </g>
+    ) : (
     <g {...O} transform="translate(0 90)">
       {[600, 730, 860, 1010, 1140, 1270].map((x) => (
         <g key={x}>
@@ -139,6 +161,7 @@ export const Street: React.FC = () => (
       <path d="M884 196q8 -50 34 -52l16 10l-10 14v28ZM936 196q8 -50 34 -52l16 10l-10 14v28ZM1000 196V130H1036V196Z" fill="#6F8A74" />
       <path d="M1018 130V84M1002 96H1034" strokeWidth={8} />
     </g>
+    )}
     <path {...O} d="M-10 800H1930V1090H-10Z" fill="#B7AB97" />
     {Array.from({ length: 22 }, (_, i) => (
       <path key={i} d={`M${(i * 193) % 1900} ${840 + ((i * 59) % 210)}q26 -12 52 0`} fill="none" stroke="#8F846F" strokeWidth={6} strokeLinecap="round" />

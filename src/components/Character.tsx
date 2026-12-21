@@ -10,7 +10,7 @@ export type Look = {
   hair?: string;
   beard?: "full" | "goatee" | "mustache" | "whiskers" | "none";
   longHair?: boolean;
-  hat?: "crown" | "flatcap" | "beret" | "tricorne" | "helmet" | "hood" | "brim" | "chullo" | "futou" | "pickelhaube" | "bicorne" | "tophat" | "shako" | "kepi" | "bald" | "none";
+  hat?: "crown" | "flatcap" | "beret" | "tricorne" | "helmet" | "hood" | "brim" | "chullo" | "futou" | "pickelhaube" | "bicorne" | "tophat" | "shako" | "kepi" | "turban" | "royal-turban" | "wig" | "bald" | "none";
   hatColor?: string;
   collar?: boolean;
   robe?: boolean;
@@ -125,6 +125,33 @@ const Hat: React.FC<{ kind: Look["hat"]; color: string }> = ({ kind, color }) =>
           <path d="M90 116L98 48Q150 34 202 48L210 116Q150 96 90 116Z" fill={color} />
           <path d="M93 96Q150 78 207 96L210 116Q150 96 90 116Z" fill="#D8392B" />
           <path d="M96 118Q150 98 204 118Q216 142 150 138Q84 142 96 118Z" fill="#2B2320" />
+        </g>
+      );
+    case "turban":
+    case "royal-turban":
+      return (
+        <g {...O}>
+          <path d="M82 130Q56 84 98 56Q150 22 202 56Q244 84 218 130Q150 98 82 130Z" fill={color} />
+          <path d="M92 64Q160 60 216 112M84 96Q140 78 190 118M124 42Q190 52 226 88" fill="none" strokeWidth={4} />
+          {kind === "royal-turban" ? (
+            <>
+              <path d="M150 62Q128 10 166 -34Q184 12 158 62Z" fill="#F4F1EA" />
+              <path d="M84 118Q150 88 216 118" fill="none" stroke="#F4F1EA" strokeWidth={8} strokeDasharray="1 14" />
+              <path d="M150 54L170 80L150 106L130 80Z" fill="#2E9A6B" stroke="#E9B82E" strokeWidth={7} />
+            </>
+          ) : null}
+        </g>
+      );
+    case "wig":
+      return (
+        <g {...O}>
+          <path d="M92 150Q78 78 150 74Q222 78 208 150Q196 116 150 114Q104 116 92 150Z" fill={color} />
+          {[0, 1].map((i) => (
+            <g key={i}>
+              <circle cx={i ? 222 : 78} cy={162} r={17} fill={color} />
+              <circle cx={i ? 224 : 76} cy={194} r={17} fill={color} />
+            </g>
+          ))}
         </g>
       );
     case "bald":

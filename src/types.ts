@@ -72,7 +72,7 @@ export type SkitLine = {
   start: number;
   end: number;
 };
-export type SetName = "harbor" | "palace" | "bank" | "mountains" | "highland" | "stage" | "paper" | "sea" | "storm" | "raid" | "deck" | "mine" | "market" | "fire" | "camp" | "study" | "china" | "snow" | "hall" | "parliament" | "railway" | "street" | "rain" | "countryside";
+export type SetName = "harbor" | "palace" | "bank" | "mountains" | "highland" | "stage" | "paper" | "sea" | "storm" | "raid" | "deck" | "mine" | "market" | "fire" | "camp" | "study" | "china" | "snow" | "hall" | "parliament" | "railway" | "street" | "rain" | "countryside" | "durbar" | "tent" | "riverside" | "dryfield" | "fort" | "fort-fire" | "office" | "commons" | "london";
 export type SkitProps = { lines: SkitLine[]; set?: SetName };
 /** People doing something while the narrator talks. They have no sound of their own. */
 export type ActProps = {
@@ -119,6 +119,8 @@ export type Manifest = {
   /** Pieces of narration.wav. The voice pauses while skits and title cards play. */
   narrationSegments: { at: number; from: number; to: number }[];
   music: { file: string; from: number; volume: number }[];
+  /** Chosen by `npm run sync`; names are in public/shared/sfx/library.json. */
+  sfx?: { name: string; at: number; seconds: number; volume: number }[];
   scenes: Scene[];
 };
 
